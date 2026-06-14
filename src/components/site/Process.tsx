@@ -8,72 +8,6 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
    la maison sur son terrain. Aucune imagerie de transport ni de levage —
    on installe une maison d'architecte, on ne largue pas une boîte. */
 
-/* Schéma au trait du parcours — SVG pur, encre (currentColor) sur argile.
-   La pose : grue discrète, élingues fines, maison au centre. */
-const SCHEMA: { n: string; label: string; art: React.ReactNode }[] = [
-  {
-    n: "01",
-    label: "L'atelier",
-    art: (
-      <>
-        <path d="M30 70 L110 36 L190 70" />
-        <path d="M40 70 L40 128 M180 70 L180 128" />
-        <path d="M70 126 L70 92 L150 92 L150 126" />
-        <path d="M70 110 L84 126" />
-        <line x1="58" y1="128" x2="162" y2="128" />
-      </>
-    ),
-  },
-  {
-    n: "02",
-    label: "Les fondations",
-    art: (
-      <>
-        <line x1="30" y1="64" x2="190" y2="64" />
-        <path d="M48 50 L48 64 M172 50 L172 64 M48 50 L172 50" />
-        <line x1="70" y1="64" x2="70" y2="124" />
-        <path d="M62 78 L78 84 M62 90 L78 96 M62 102 L78 108" />
-        <line x1="110" y1="64" x2="110" y2="124" />
-        <path d="M102 78 L118 84 M102 90 L118 96 M102 102 L118 108" />
-        <line x1="150" y1="64" x2="150" y2="124" />
-        <path d="M142 78 L158 84 M142 90 L158 96 M142 102 L158 108" />
-      </>
-    ),
-  },
-  {
-    n: "03",
-    label: "La route",
-    art: (
-      <>
-        <path d="M64 86 L64 52 L156 52 L156 86" />
-        <line x1="64" y1="52" x2="156" y2="52" />
-        <line x1="46" y1="86" x2="182" y2="86" />
-        <path d="M182 86 L200 86 L200 70 L189 70" />
-        <circle cx="80" cy="100" r="10" />
-        <circle cx="150" cy="100" r="10" />
-        <circle cx="190" cy="100" r="8" />
-        <path d="M18 60 L44 60 M14 74 L42 74 M20 88 L40 88" strokeWidth={1.5} />
-      </>
-    ),
-  },
-  {
-    n: "04",
-    label: "La pose",
-    art: (
-      <>
-        <path d="M110 18 L110 44" strokeWidth={1.5} />
-        <path d="M110 44 L74 76 M110 44 L146 76" strokeWidth={1.5} />
-        <path d="M68 110 L68 76 L152 76 L152 110" />
-        <line x1="68" y1="76" x2="152" y2="76" />
-        <path d="M68 96 L82 110" />
-        <line x1="58" y1="120" x2="162" y2="120" />
-        <path d="M86 120 L86 132 M134 120 L134 132" />
-        <path d="M176 70 L176 104 M170 98 L176 106 L182 98" strokeWidth={1.5} />
-      </>
-    ),
-  },
-];
-
 export function Process() {
   return (
     <section id="process" className="bg-canvas py-24 md:py-36">
@@ -108,36 +42,6 @@ export function Process() {
             </StaggerItem>
           ))}
         </Stagger>
-
-        {/* Schéma au trait — encre sur argile, 4 temps physiques (responsive 2×2) */}
-        <Reveal>
-          <div className="mt-14 border-t border-line pt-10 md:mt-16">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-10 text-ink lg:grid-cols-4">
-              {SCHEMA.map((s) => (
-                <div key={s.n} className="flex flex-col items-center text-center">
-                  <svg
-                    viewBox="0 0 220 150"
-                    className="h-24 w-full max-w-[200px]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    {s.art}
-                  </svg>
-                  <span className="mt-4 font-mono text-[0.7rem] tracking-[0.2em] text-muted">
-                    {s.n}
-                  </span>
-                  <span className="mt-1 font-mono text-[0.78rem] uppercase tracking-[0.12em] text-ink">
-                    {s.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
 
         {/* La seule image : la maison sur son terrain */}
         <div className="mt-20 grid items-center gap-10 md:mt-28 md:grid-cols-[1fr_1fr] md:gap-16">
