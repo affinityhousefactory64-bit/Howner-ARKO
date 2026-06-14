@@ -28,18 +28,15 @@ export function Process() {
         </Reveal>
 
         {/* Frise typographique — les trois temps */}
-        <Stagger className="mt-16 grid gap-10 md:mt-24 md:grid-cols-3 md:gap-12">
+        <Stagger className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-24 lg:grid-cols-5">
           {PROCESS.map((p) => (
             <StaggerItem key={p.step}>
-              <div className="flex h-full flex-col border-t border-line pt-6">
-                <span className="editorial text-[3rem] leading-none text-ink/20 md:text-[4rem]">
+              <div className="flex h-full flex-col border-t border-line pt-5">
+                <span className="editorial text-[2.5rem] leading-none text-ink/20 md:text-[3rem]">
                   {p.step}
                 </span>
-                <h3 className="editorial mt-5 text-2xl text-ink">{p.title}</h3>
+                <h3 className="editorial mt-4 text-xl text-ink">{p.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
-                <p className="mt-auto pt-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
-                  {p.note}
-                </p>
               </div>
             </StaggerItem>
           ))}

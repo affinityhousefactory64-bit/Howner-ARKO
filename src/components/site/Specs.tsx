@@ -6,7 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 const KEY_FIGURES = [
   { v: "40 m²", k: "habitable" },
-  { v: "4 × 10 m", k: "un bloc" },
+  { v: "4 × 11 m", k: "un bloc" },
   { v: "12 sem", k: "délai" },
   { v: "Technopieux", k: "fondations" },
 ] as const;

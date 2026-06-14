@@ -21,7 +21,7 @@ export const BRAND = {
   reserved: 4, // jauge live (placeholder Phase 1, Supabase Realtime en Phase 4)
   deposit: DEPOSIT_EUR,
   area: "40 m²",
-  footprint: "4 × 10 m",
+  footprint: "4 × 11 m",
   location: "Pays Basque",
 } as const;
 
@@ -111,20 +111,27 @@ export const PROCESS = [
   {
     step: "01",
     title: "L'atelier",
-    text: "Votre Arko est fabriquée entière, à l'abri, avec une précision d'atelier.",
-    note: "Délai maîtrisé, zéro aléa météo.",
+    text: "Construite entière, à l'abri, à la précision du millimètre. Pendant que le terrain se prépare, la maison prend forme — sans pluie, sans aléa.",
   },
   {
     step: "02",
-    title: "La route",
-    text: "Terminée, elle part en un seul bloc jusqu'à votre terrain.",
-    note: "La terrasse voyage à part.",
+    title: "Les fondations",
+    text: "Pas de dalle, pas de gros œuvre : des technopieux vissés dans le sol, posés en une journée. Empreinte légère, sol préservé.",
   },
   {
     step: "03",
+    title: "La route",
+    text: "Terminée, elle part en un seul bloc, sur convoi, jusqu'à votre terrain. Elle voyage finie : cuisine, salle de bain, sols déjà là.",
+  },
+  {
+    step: "04",
     title: "La pose",
-    text: "Installée sur ses fondations en quelques heures. Le jour même, votre maison est là.",
-    note: "La terrasse est posée en dernier.",
+    text: "Le jour J, une grue la dépose sur ses fondations. En quelques heures : posée, de niveau, raccordée. Pas un chantier de plusieurs mois — une maison.",
+  },
+  {
+    step: "05",
+    title: "Les réseaux",
+    text: "Eau, électricité, assainissement : raccordement aux réseaux du terrain. Ce qu'il faut prévoir dépend de la parcelle, évalué avec vous.",
   },
 ] as const;
 
@@ -134,7 +141,7 @@ export const PROCESS_CONCLUSION =
 /* — Caractéristiques — */
 export const SPECS = [
   { k: "Surface habitable", v: "40 m²" },
-  { k: "Emprise", v: "4 × 10 m — un bloc" },
+  { k: "Emprise", v: "4 × 11 m — un bloc" },
   { k: "Configuration", v: "T2 — séjour-cuisine, 1 chambre, salle de bain" },
   { k: "Livraison", v: "Prête à vivre" },
   { k: "Délai", v: "12 semaines" },
