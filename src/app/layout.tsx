@@ -1,21 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Libre_Bodoni, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
+
+// Display éditorial (titres magistraux) — pairing « Magazine » (ui-ux-pro-max)
+const display = Libre_Bodoni({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+// Texte courant net
+const sans = Inter({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+// Légendes / labels
+const mono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://howner.fr"),
   title: "HOWNER · ARKO — Une maison. Réduite. Pas diminuée.",
   description:
     "ARKO : une maison compacte d'architecte de 40 m², livrée prête à vivre. Série 01 — 12 exemplaires numérotés. Découvrir, configurer, réserver.",
-  keywords: [
-    "ARKO",
-    "HOWNER",
-    "maison compacte",
-    "maison d'architecte",
-    "40 m²",
-  ],
+  keywords: ["ARKO", "HOWNER", "maison compacte", "maison d'architecte", "40 m²"],
   openGraph: {
     title: "HOWNER · ARKO — Une maison. Réduite. Pas diminuée.",
     description:
@@ -28,20 +42,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8f7f3",
+  themeColor: "#f4f1ea",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="fr"
-      className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
     >
       <body>
         <SmoothScroll>{children}</SmoothScroll>

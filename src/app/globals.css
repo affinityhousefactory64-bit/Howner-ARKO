@@ -6,19 +6,21 @@
    ============================================================ */
 
 @theme {
-  /* Couleurs de marque (verrouillées) */
-  --color-canvas: #f8f7f3;
-  --color-surface: #ffffff;
-  --color-ink: #15140f;
-  --color-muted: #6e6a5e;
-  --color-line: #e7e4db;
-  --color-accent: #157a4f;
-  --color-accent-ink: #0f5e3c;
+  /* Palette éditoriale chaude — « Argile & Encre » */
+  --color-canvas: #f4f1ea; /* off-white chaud, base */
+  --color-surface: #ffffff; /* blocs / images */
+  --color-paper: #fbfaf6; /* surface alternative douce */
+  --color-ink: #1a1714; /* encre chaude, quasi-noir */
+  --color-muted: #7c766b; /* gris chaud */
+  --color-line: #e4ddd0; /* filet fin chaud */
+  --color-accent: #1f5a3c; /* vert profond, réservé aux CTA */
+  --color-accent-ink: #174630; /* hover */
   --color-blue: #1659f0;
 
-  /* Typographies */
-  --font-sans: var(--font-geist-sans), "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "Inter", ui-monospace, monospace;
+  /* Typographies — display éditorial + texte net + mono */
+  --font-display: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "IBM Plex Mono", monospace;
 
   /* Rythme */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -96,10 +98,25 @@ html.lenis body {
   }
 }
 
-/* Typo cinétique : sur-titres serrés */
+/* Typo cinétique : sur-titres serrés (sans) */
 .kinetic {
   letter-spacing: -0.03em;
   line-height: 0.92;
+}
+
+/* Display éditorial (serif magistral) */
+.editorial {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+.editorial-italic {
+  font-style: italic;
+}
+/* Filet de section + numérotation */
+.rule {
+  border-top: 1px solid var(--color-line);
 }
 
 /* prefers-reduced-motion : tout se calme */

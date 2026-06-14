@@ -1,145 +1,127 @@
 "use client";
 
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { BRAND } from "@/lib/site";
 import { Button, Arrow } from "@/components/ui/Button";
+import { Gauge } from "@/components/ui/Gauge";
 
-// Hero 3D chargé côté client ; le cutout sert de LCP instantané.
-const HeroCanvas = dynamic(() => import("@/components/arko3d/HeroCanvas"), {
-  ssr: false,
-  loading: () => <HeroFallback />,
-});
-
-function HeroFallback() {
-  return (
-    <Image
-      src="/assets/arko/exterior/arko-cutout.png"
-      alt="La maison ARKO — cube anthracite à angle vitré, terrasse bois"
-      width={1600}
-      height={1200}
-      priority
-      sizes="(max-width: 768px) 94vw, 1100px"
-      className="h-full w-full object-contain drop-shadow-[0_40px_60px_rgba(21,20,15,0.12)]"
-    />
-  );
-}
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const houseY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
-  const wordY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.06]);
 
   return (
     <section
       id="top"
       ref={ref}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 md:pt-28"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20 md:pt-24"
     >
-      {/* Rail haut : eyebrow + méta */}
-      <div className="container-page flex items-start justify-between">
-        <motion.p
-          className="eyebrow max-w-[14rem]"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+      {/* Rail haut — index de section + méta (mono) */}
+      <div className="container-page flex items-baseline justify-between pt-4">
+        <motion.span
+          className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.1 }}
         >
-          {BRAND.maker} · {BRAND.series} — {BRAND.total} exemplaires numérotés
-        </motion.p>
-        <motion.p
-          className="hidden text-right font-mono text-xs leading-relaxed text-muted sm:block"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          001 — Le modèle
+        </motion.span>
+        <motion.span
+          className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.15 }}
         >
-          {BRAND.area}
-          <br />
-          {BRAND.footprint}
-          <br />
-          T2 · prête à vivre
-        </motion.p>
+          {BRAND.location}
+        </motion.span>
       </div>
 
-      {/* Scène centrale : wordmark + maison flottante */}
-      <div className="relative flex flex-1 items-center justify-center">
-        <motion.h1
-          aria-label={`${BRAND.model}`}
-          style={{ y: wordY }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-[58%] select-none text-center font-semibold kinetic text-ink/[0.92]"
+      {/* Masthead — ARKO magistral */}
+      <div className="container-page">
+        <h1
+          aria-label="ARKO"
+          className="editorial select-none text-ink"
+          style={{ fontSize: "var(--text-display)" }}
         >
-          <span
-            className="block"
-            style={{ fontSize: "var(--text-display)" }}
-          >
-            {Array.from(BRAND.model).map((c, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{ opacity: 0, y: "0.5em" }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 1,
-                  ease: [0.16, 1, 0.3, 1],
-                  delay: 0.15 + i * 0.08,
-                }}
-              >
-                {c}
-              </motion.span>
-            ))}
-          </span>
-        </motion.h1>
-
-        <motion.div
-          style={{ y: houseY }}
-          className="relative z-10 h-[min(62vh,560px)] w-[min(96vw,1180px)]"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-        >
-          <HeroCanvas />
-          <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted/70">
-            glissez pour explorer
-          </span>
-        </motion.div>
-      </div>
-
-      {/* Rail bas : baseline + CTA + jauge */}
-      <motion.div
-        style={{ opacity: fade }}
-        className="container-page pb-10"
-      >
-        <div className="flex flex-col gap-8 border-t border-line pt-7 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
-            <motion.h2
-              className="text-balance text-[1.6rem] font-medium leading-tight tracking-tight md:text-[2.1rem]"
-              initial={{ opacity: 0, y: 16 }}
+          {Array.from(BRAND.model).map((c, i) => (
+            <motion.span
+              key={i}
+              className="inline-block"
+              initial={{ opacity: 0, y: "0.4em" }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+              transition={{ duration: 1.1, ease: EASE, delay: 0.2 + i * 0.07 }}
             >
+              {c}
+            </motion.span>
+          ))}
+        </h1>
+      </div>
+
+      {/* Média — turntable (poster ; vidéo Higgsfield en Phase médias) */}
+      <div className="relative flex flex-1 items-center justify-center">
+        <motion.div
+          style={{ y: mediaY, scale: mediaScale }}
+          className="relative h-[44vh] w-[min(92vw,1000px)] md:h-[50vh]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
+        >
+          <Image
+            src="/assets/arko/exterior/arko-cutout.png"
+            alt="La maison ARKO — cube anthracite à angle vitré, terrasse bois"
+            fill
+            priority
+            sizes="(max-width: 768px) 92vw, 1000px"
+            className="object-contain drop-shadow-[0_50px_70px_rgba(26,23,20,0.14)]"
+          />
+        </motion.div>
+        <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted/70">
+          Vue 360° — modèle Série 01
+        </span>
+      </div>
+
+      {/* Rail bas — baseline + CTA + jauge */}
+      <motion.div
+        className="container-page pb-8"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.1, ease: EASE, delay: 0.6 }}
+      >
+        <div className="rule grid grid-cols-1 gap-8 pt-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <h2 className="editorial max-w-xl text-balance text-[2rem] leading-[1.05] text-ink md:text-[2.9rem]">
               {BRAND.baseline}
-            </motion.h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
               {BRAND.subline}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button href="#reserver" variant="accent">
-              Réserver — {BRAND.deposit.toLocaleString("fr-FR")} €
-              <Arrow />
-            </Button>
-            <Button href="#terrain" variant="outline">
-              Tester mon terrain
-            </Button>
+          <div className="flex flex-col gap-5 md:col-span-5 md:items-end">
+            <div className="flex flex-wrap items-center gap-3 md:justify-end">
+              <Button href="#reserver" variant="accent">
+                Réserver — {BRAND.deposit.toLocaleString("fr-FR")} €
+                <Arrow />
+              </Button>
+              <Button href="#terrain" variant="outline">
+                Tester mon terrain
+              </Button>
+            </div>
+            <Gauge
+              reserved={BRAND.reserved}
+              total={BRAND.total}
+              variant="mini"
+              className="md:justify-end"
+            />
           </div>
         </div>
       </motion.div>
