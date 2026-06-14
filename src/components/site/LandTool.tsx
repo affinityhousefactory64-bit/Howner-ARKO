@@ -289,7 +289,7 @@ export function LandTool() {
             <SearchBranch />
           )}
 
-          <p className="mt-5 font-mono text-[0.68rem] leading-relaxed text-canvas/40">
+          <p className="mt-5 font-mono text-[0.68rem] leading-relaxed text-canvas/60">
             Pré-analyse indicative — validation finale avec notre architecte
             intégrée.
           </p>
@@ -345,7 +345,7 @@ function ResultPanel({ result }: { result: Result }) {
         </p>
       )}
 
-      <p className="mt-3 text-xs leading-relaxed text-canvas/45">{result.note}</p>
+      <p className="mt-3 text-xs leading-relaxed text-canvas/60">{result.note}</p>
 
       <div className="mt-4">
         {result.feu === "green" ? (

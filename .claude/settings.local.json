@@ -116,7 +116,15 @@
       "Bash(ffmpeg -loglevel error -ss 15 -i public/assets/arko/video/spot-16x9.mp4 -frames:v 1 -vf scale=1600:-2 -q:v 3 public/assets/arko/video/film-poster.jpg -y)",
       "Bash(sed -i '' 's/009 — En confiance/010 — En confiance/' src/components/site/Reassurance.tsx)",
       "Bash(sed -i '' 's/011 — Questions/012 — Questions/' src/components/site/Faq.tsx)",
-      "Bash(sed -i '' 's/012 — {BRAND.location}/013 — {BRAND.location}/' src/components/site/Footer.tsx)"
+      "Bash(sed -i '' 's/012 — {BRAND.location}/013 — {BRAND.location}/' src/components/site/Footer.tsx)",
+      "Bash(npx --yes lighthouse@latest http://localhost:3020/ --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh.json --chrome-flags=\"--headless=new --no-sandbox --disable-gpu\" --quiet)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(npx --yes lighthouse@latest http://localhost:3020/ --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lh2.json --chrome-flags=\"--headless=new --no-sandbox --disable-gpu\" --quiet)",
+      "Bash(sed -i '' 's|text-muted/60|text-muted|g' src/components/ui/Gauge.tsx)",
+      "Bash(sed -i '' 's|text-canvas/45|text-canvas/60|g' src/components/site/Reassurance.tsx)",
+      "Bash(sed -i '' 's|text-canvas/45|text-canvas/60|g' src/components/site/Footer.tsx)",
+      "Bash(sed -i '' 's|text-muted/80|text-muted|g; s|text-muted/70|text-muted|g' src/components/site/Reservation.tsx)",
+      "Bash(sed -i '' 's|text-canvas/40|text-canvas/60|g; s|text-canvas/45|text-canvas/60|g' src/components/site/LandTool.tsx)"
     ]
   }
 }

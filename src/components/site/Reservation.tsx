@@ -196,7 +196,7 @@ function Field({
 
 function LegalNote() {
   return (
-    <p className="mt-4 text-[0.68rem] leading-relaxed text-muted/80">
+    <p className="mt-4 text-[0.68rem] leading-relaxed text-muted">
       {/* TODO LÉGAL — à valider par l'avocat : nature de la somme
           (arrhes/acompte), conditions de rétractation et remboursement. */}
       Acompte de réservation de {BRAND.deposit.toLocaleString("fr-FR")} € —
@@ -234,7 +234,7 @@ function Confirmation({ slot }: { slot: number | null }) {
         finale, le paiement sécurisé de l'acompte confirmera votre réservation.
         On vous recontacte sous 24 h.
       </p>
-      <p className="mt-4 font-mono text-[0.68rem] text-muted/70">
+      <p className="mt-4 font-mono text-[0.68rem] text-muted">
         Aperçu — aucun paiement n'est encore activé.
       </p>
     </motion.div>

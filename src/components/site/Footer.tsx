@@ -42,7 +42,7 @@ export function Footer() {
           </div>
 
           <nav className="flex flex-col gap-2.5">
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/45">
+            <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/60">
               Le projet
             </p>
             {NAV.map((n) => (
@@ -60,7 +60,7 @@ export function Footer() {
           </nav>
 
           <nav className="flex flex-col gap-2.5">
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/45">
+            <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/60">
               Informations
             </p>
             <a href="#" className="text-sm text-canvas/65 transition-colors hover:text-canvas">CGV</a>
@@ -70,12 +70,12 @@ export function Footer() {
           </nav>
         </div>
 
-        <p className="border-t border-canvas/15 py-6 text-center font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/45">
+        <p className="border-t border-canvas/15 py-6 text-center font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/60">
           HOWNER · ARKO · Série 01 · {BRAND.location} — Conçu avec notre
           architecte intégrée
         </p>
 
-        <div className="flex flex-col gap-3 border-t border-canvas/15 py-7 text-xs text-canvas/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-canvas/15 py-7 text-xs text-canvas/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BRAND.maker}. Tous droits réservés.</p>
           <p className="font-mono">Renders d'intention — visuels non contractuels.</p>
         </div>

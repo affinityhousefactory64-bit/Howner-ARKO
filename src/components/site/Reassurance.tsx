@@ -27,7 +27,7 @@ export function Reassurance() {
           {REASSURANCE.map((r, i) => (
             <StaggerItem key={r.t}>
               <div className="border-t border-canvas/15 pt-5">
-                <span className="font-mono text-xs text-canvas/45">
+                <span className="font-mono text-xs text-canvas/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="editorial mt-3 text-xl text-canvas">{r.t}</h3>

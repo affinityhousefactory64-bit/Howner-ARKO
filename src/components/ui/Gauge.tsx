@@ -92,7 +92,7 @@ export function Gauge({
             <span
               className={cn(
                 "absolute inset-x-0 bottom-1 text-center font-mono text-[0.6rem] tabular-nums transition-colors duration-300",
-                i < count ? "text-white/80" : "text-muted/60",
+                i < count ? "text-white/80" : "text-muted",
               )}
             >
               {String(i + 1).padStart(2, "0")}

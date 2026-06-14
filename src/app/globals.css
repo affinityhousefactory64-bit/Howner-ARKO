@@ -11,7 +11,7 @@
   --color-surface: #ffffff; /* blocs / images */
   --color-paper: #fbfaf6; /* surface alternative douce */
   --color-ink: #1a1714; /* encre chaude, quasi-noir */
-  --color-muted: #7c766b; /* gris chaud */
+  --color-muted: #6e695e; /* gris chaud (assombri pour contraste AA ≥4.5:1) */
   --color-line: #e4ddd0; /* filet fin chaud */
   --color-accent: #1f5a3c; /* vert profond, réservé aux CTA */
   --color-accent-ink: #174630; /* hover */

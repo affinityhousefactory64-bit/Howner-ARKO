@@ -35,7 +35,7 @@ export function Nav() {
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between md:h-[4.5rem]">
-        <Link href="#top" className="flex items-baseline gap-2" aria-label="HOWNER — accueil">
+        <Link href="#top" className="flex items-baseline gap-2">
           <span className="text-lg font-semibold tracking-tight">
             {BRAND.maker}
           </span>
