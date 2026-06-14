@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Libre_Bodoni, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 
-// Display éditorial (titres magistraux) — pairing « Magazine » (ui-ux-pro-max)
-const display = Libre_Bodoni({
+// Display « suisse » (titres magistraux) — pairing B (ui-ux-pro-max)
+const display = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -17,10 +17,10 @@ const sans = Inter({
   display: "swap",
 });
 // Légendes / labels
-const mono = IBM_Plex_Mono({
+const mono = Space_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "700"],
   display: "swap",
 });
 

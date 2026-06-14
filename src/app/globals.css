@@ -17,10 +17,10 @@
   --color-accent-ink: #174630; /* hover */
   --color-blue: #1659f0;
 
-  /* Typographies — display éditorial + texte net + mono */
-  --font-display: var(--font-display), "Times New Roman", serif;
+  /* Typographies — display suisse + texte net + mono */
+  --font-display: var(--font-display), system-ui, "Helvetica Neue", sans-serif;
   --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, "IBM Plex Mono", monospace;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 
   /* Rythme */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -104,15 +104,12 @@ html.lenis body {
   line-height: 0.92;
 }
 
-/* Display éditorial (serif magistral) */
+/* Display « suisse » (grotesque magistral) */
 .editorial {
   font-family: var(--font-display);
   font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
-}
-.editorial-italic {
-  font-style: italic;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
 }
 /* Filet de section + numérotation */
 .rule {
