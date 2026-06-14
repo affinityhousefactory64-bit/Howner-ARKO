@@ -138,6 +138,30 @@ export const PROCESS = [
 export const PROCESS_CONCLUSION =
   "Vous ne vivez pas un chantier de plusieurs mois. Vous recevez une maison finie.";
 
+/* — Préparer votre terrain : les préparatifs côté parcelle, reliés à l'outil terrain — */
+export const LAND_PREP = [
+  {
+    k: "Étude de sol G2",
+    v: "dès 2 400 €",
+    d: "On vérifie la portance du terrain et on cale les fondations en conséquence.",
+  },
+  {
+    k: "Viabilisation & réseaux",
+    v: "VRD",
+    d: "Eau, électricité et assainissement amenés jusqu'en limite de parcelle.",
+  },
+  {
+    k: "Accès convoi & grue",
+    v: "le jour J",
+    d: "Un passage dégagé pour le convoi et la grue, le temps de la pose.",
+  },
+  {
+    k: "Permis",
+    v: "DP ou PC",
+    d: "Déclaration préalable ou permis de construire, selon votre commune.",
+  },
+] as const;
+
 /* — Caractéristiques — */
 export const SPECS = [
   { k: "Surface habitable", v: "40 m²" },

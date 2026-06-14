@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { PROCESS, PROCESS_CONCLUSION } from "@/lib/site";
+import { PROCESS, PROCESS_CONCLUSION, LAND_PREP } from "@/lib/site";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 /* Parcours sobre : frise typographique des étapes + une seule image,
@@ -77,6 +77,47 @@ export function Process() {
               </p>
             </Reveal>
           </div>
+        </div>
+
+        {/* Préparer votre terrain — relié à l'outil terrain */}
+        <div className="mt-20 border-t border-line pt-10 md:mt-28 md:pt-14">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h3 className="editorial text-2xl text-ink md:text-3xl">
+                Préparer votre terrain
+              </h3>
+              <a
+                href="#terrain"
+                className="group font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent"
+              >
+                Tester mon terrain{" "}
+                <span className="inline-block transition-transform group-hover:translate-x-0.5">
+                  →
+                </span>
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+              Quelques préparatifs côté parcelle, qu'on évalue avec vous — rien
+              d'imprévu, rien de caché.
+            </p>
+          </Reveal>
+          <Stagger className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {LAND_PREP.map((it) => (
+              <StaggerItem key={it.k}>
+                <div className="flex h-full flex-col border-t border-line pt-4">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="font-medium text-ink">{it.k}</p>
+                    <span className="shrink-0 font-mono text-[0.7rem] text-accent">
+                      {it.v}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{it.d}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </div>
     </section>
