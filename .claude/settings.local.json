@@ -31,7 +31,29 @@
       "Bash(python3 scripts/search.py \"editorial elegant architecture magazine sophisticated\" --domain typography -n 6)",
       "Bash(python3 scripts/search.py \"swiss modern minimal premium clean\" --domain typography -n 6)",
       "mcp__visualize__read_me",
-      "mcp__visualize__show_widget"
+      "mcp__visualize__show_widget",
+      "Bash(which convert *)",
+      "Bash(python3 -c \"import PIL; print\\('PIL', PIL.__version__\\)\")",
+      "mcp__d35b3bcd-6d22-4863-afa3-98bb182ff072__models_explore",
+      "mcp__d35b3bcd-6d22-4863-afa3-98bb182ff072__media_upload",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/turntable-hero-input.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/6b4a0a10-8b01-4c19-b206-76da873637f5.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T074704Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=9fcf22d1c0f609cdd3743c6b1ebd5fb5702c75e84f29e31bc055effac6f42cf9' -w \"HTTP %{http_code}\\\\n\")",
+      "mcp__d35b3bcd-6d22-4863-afa3-98bb182ff072__media_confirm",
+      "mcp__d35b3bcd-6d22-4863-afa3-98bb182ff072__generate_video",
+      "mcp__d35b3bcd-6d22-4863-afa3-98bb182ff072__job_display",
+      "Bash(mkdir -p _media/hero public/assets/arko/video)",
+      "Bash(which ffmpeg *)",
+      "Bash(curl -sS -o _media/hero/turntable.mp4 \"https://d8j0ntlcm91z4.cloudfront.net/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/hf_20260614_074808_997fc7c1-f1cc-47c5-8ba4-b1a51aeb4cfb.mp4\" -w \"DL HTTP %{http_code}\\\\n\")",
+      "Bash(ffmpeg -loglevel error -i _media/hero/turntable.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/turntable.mp4 -y)",
+      "Bash(ffmpeg -loglevel error -ss 0.1 -i _media/hero/turntable.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/turntable-poster.jpg -y)",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/hero-A.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/de9648fb-c0f8-4d5e-a5a9-a2c9984f23ec.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T075645Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=d09301224885277f10f8726f19375a54a11fb3d88614c739f4ec143efa21ffd9' -w \"A %{http_code}\\\\n\")",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/hero-B.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/3da751a2-24e7-4c8b-bbe9-6803114327b6.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T075645Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=33c93c590daea94ebae659c3cb630d7ada2db4d243734473858c6445d08a18c7' -w \"B %{http_code}\\\\n\")",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/aerien.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/6fcfdd22-cfbb-4277-b113-4f445fa04de7.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T082928Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=98dcc49e6c10b4b4402962b596a12a028cc4758976294e0ac0b15561aa000053' -w \"%{http_code}\\\\n\")",
+      "Bash(ffmpeg -loglevel error -i _media/hero/hero-A.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/turntable.mp4 -y)",
+      "Bash(ffmpeg -loglevel error -ss 0.1 -i _media/hero/hero-A.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/turntable-poster.jpg -y)",
+      "Bash(ffmpeg -loglevel error -i _media/hero/aerien.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/aerien.mp4 -y)",
+      "Bash(ffmpeg -loglevel error -ss 4 -i _media/hero/aerien.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/aerien-poster.jpg -y)",
+      "Bash(printf \"\\\\n# Médias bruts \\(raws Higgsfield\\) — les versions web sont dans public/\\\\n_media/\\\\n\")"
     ]
   }
 }

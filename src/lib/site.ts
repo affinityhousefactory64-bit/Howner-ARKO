@@ -112,7 +112,7 @@ export const SPECS = [
   { k: "Emprise", v: "4 × 10 m — un bloc" },
   { k: "Configuration", v: "T2 — séjour-cuisine, 1 chambre, salle de bain" },
   { k: "Livraison", v: "Prête à vivre" },
-  { k: "Délai", v: "6 à 8 semaines" },
+  { k: "Délai", v: "12 semaines" },
   { k: "Fondations", v: "Technopieux" },
   { k: "Toiture", v: "Plate, étanchéité multicouche" },
   { k: "Bardage", v: "Lames verticales, 4 teintes" },

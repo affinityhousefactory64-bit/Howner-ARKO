@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Source assets bruts (drop Drive)
 _source/
+
+# Médias bruts (raws Higgsfield) — les versions web sont dans public/
+_media/
