@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(mkdir -p _source)",
+      "Bash(mv \"BOX 2 \" _source/)",
+      "Bash(mv \"BOX 2 -20260613T151525Z-3-001.zip\" _source/)",
+      "Bash(mv \"SIN FONDO 2.png\" _source/)",
+      "Bash(rm -f .DS_Store)",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --app --src-dir --import-alias \"@/*\" --eslint --use-npm --no-turbopack --yes)",
+      "Bash(npx --yes create-next-app@latest arko-tmp --typescript --tailwind --app --src-dir --import-alias \"@/*\" --eslint --use-npm --no-turbopack --yes)",
+      "Bash(npm pkg *)",
+      "Bash(npm install *)",
+      "Bash(mkdir -p public/assets/arko/exterior public/assets/arko/interior public/assets/arko/sketch public/assets/arko/plans)",
+      "Bash(sips -s format jpeg -s formatOptions 82 -Z 2400 '__TRACKED_VAR__/BOX 1 NIVEL 20 M2 V1.jpg' --out public/assets/arko/exterior/arko-forest.jpg)",
+      "Bash(sips -s format jpeg -s formatOptions 82 -Z 2400 '__TRACKED_VAR__/BOX 1 NIVEL 20 M2 V2.jpg' --out public/assets/arko/exterior/arko-rear.jpg)",
+      "Bash(sips -s format jpeg -s formatOptions 82 -Z 2400 '__TRACKED_VAR__/BOX 1 NIVEL 20 M2 V3.jpg' --out public/assets/arko/exterior/arko-corner.jpg)",
+      "Bash(sips -s format jpeg -s formatOptions 82 -Z 1800 '__TRACKED_VAR__/SKETCH 1.jpg' --out public/assets/arko/sketch/arko-sketch.jpg)",
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(rm -f public/next.svg public/vercel.svg public/file.svg public/globe.svg public/window.svg)",
+      "Bash(printf \"\\\\n# Source assets bruts \\(drop Drive\\)\\\\n_source/\\\\n\")"
+    ]
+  }
+}
