@@ -106,52 +106,6 @@ export const NAV = [
   { label: "Votre terrain", href: "#terrain" },
 ] as const;
 
-/* — Découvrir : le seul endroit à plusieurs visuels — */
-export const GALLERY = [
-  {
-    id: "sejour",
-    src: "/assets/arko/interior/kitchen.jpg",
-    tag: "Séjour-cuisine",
-    title: "Vivre grand dans le juste.",
-    text: "Cuisine îlot, plan en marbre, bandeau vitré sur le paysage. Le bois clair tient tout l'espace.",
-  },
-  {
-    id: "ilot",
-    src: "/assets/arko/interior/bathroom-detail.jpg",
-    tag: "Le détail",
-    title: "Des matières que l'on touche.",
-    text: "Vasque pleine masse, chêne huilé, robinetterie fine. Rien de superflu.",
-  },
-  {
-    id: "chambre",
-    src: "/assets/arko/interior/bedroom.jpg",
-    tag: "La chambre",
-    title: "Le calme, cadré sur l'essentiel.",
-    text: "Une fenêtre comme un tableau, un lit qui flotte, la lumière du matin.",
-  },
-  {
-    id: "bain",
-    src: "/assets/arko/interior/bathroom.jpg",
-    tag: "La salle de bain",
-    title: "Net, lumineux, sans superflu.",
-    text: "Miroir rond, plan suspendu, porte coulissante sombre. Compacte, jamais étriquée.",
-  },
-  {
-    id: "angle",
-    src: "/assets/arko/exterior/arko-corner.jpg",
-    tag: "L'angle vitré",
-    title: "Le dehors entre. La lumière reste.",
-    text: "L'angle se creuse et s'ouvre en grand. Plus de frontière entre dedans et dehors.",
-  },
-  {
-    id: "terrasse",
-    src: "/assets/arko/exterior/arko-rear.jpg",
-    tag: "La terrasse",
-    title: "Le prolongement, dehors.",
-    text: "Terrasse bois sur pilotis, bandeau de fenêtres, volume net. Elle s'installe sans s'imposer.",
-  },
-] as const;
-
 /* — Comment ça se passe — (terrasse JAMAIS visible en transport/levage) */
 export const PROCESS = [
   {
@@ -169,7 +123,7 @@ export const PROCESS = [
   {
     step: "03",
     title: "La pose",
-    text: "Déposée à la grue sur ses fondations. En quelques heures, votre maison est là.",
+    text: "Installée sur ses fondations en quelques heures. Le jour même, votre maison est là.",
     note: "La terrasse est posée en dernier.",
   },
 ] as const;
