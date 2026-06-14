@@ -44,51 +44,56 @@ export function Hero() {
         </motion.span>
       </div>
 
-      {/* Masthead — ARKO magistral */}
-      <div className="container-page">
-        <h1
-          aria-label="ARKO"
-          className="editorial select-none text-ink"
-          style={{ fontSize: "var(--text-display)" }}
-        >
-          {Array.from(BRAND.model).map((c, i) => (
-            <motion.span
-              key={i}
-              className="inline-block"
-              initial={{ opacity: 0, y: "0.4em" }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: EASE, delay: 0.2 + i * 0.07 }}
-            >
-              {c}
-            </motion.span>
-          ))}
-        </h1>
-      </div>
-
-      {/* Média — turntable vidéo (boucle muette, poster fallback) */}
-      <div className="relative flex flex-1 items-center justify-center">
-        <motion.figure
-          style={{ y: mediaY, scale: mediaScale }}
-          className="relative aspect-video w-[min(94vw,1120px)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
-        >
-          <video
-            className="h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/assets/arko/video/turntable-poster.jpg"
+      {/* Masthead + média : le wordmark "ARKO" chevauche le haut de l'image
+          (effet couverture éditoriale). L'image remonte derrière le titre. */}
+      <div className="relative flex flex-1 flex-col justify-center">
+        <div className="container-page relative z-20">
+          <h1
+            aria-label="ARKO"
+            className="editorial select-none text-ink"
+            style={{ fontSize: "var(--text-display)" }}
           >
-            <source src="/assets/arko/video/turntable.mp4" type="video/mp4" />
-          </video>
-          <figcaption className="pointer-events-none absolute bottom-3 left-4 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/80">
-            Vue 360° — modèle Série 01
-          </figcaption>
-        </motion.figure>
+            {Array.from(BRAND.model).map((c, i) => (
+              <motion.span
+                key={i}
+                className="inline-block"
+                initial={{ opacity: 0, y: "0.4em" }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.1, ease: EASE, delay: 0.2 + i * 0.07 }}
+              >
+                {c}
+              </motion.span>
+            ))}
+          </h1>
+        </div>
+
+        <div className="relative z-0 -mt-[clamp(2.5rem,7.5vw,7.5rem)] flex justify-center">
+          <motion.figure
+            style={{ y: mediaY, scale: mediaScale }}
+            className="relative aspect-video w-[min(94vw,1120px)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
+          >
+            <video
+              className="h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/assets/arko/video/turntable-poster.jpg"
+            >
+              <source src="/assets/arko/video/turntable.mp4" type="video/mp4" />
+            </video>
+            {/* Voile clair en haut : garde "ARKO" (encre) lisible là où il
+                mord sur l'image, et fait « émerger » l'image du canvas. */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-canvas via-canvas/60 to-transparent" />
+            <figcaption className="pointer-events-none absolute bottom-3 left-4 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/80">
+              Vue 360° — modèle Série 01
+            </figcaption>
+          </motion.figure>
+        </div>
       </div>
 
       {/* Rail bas — baseline + CTA + jauge */}
