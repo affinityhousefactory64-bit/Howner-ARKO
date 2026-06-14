@@ -47,36 +47,60 @@ export function Specs() {
           ))}
         </Stagger>
 
-        {/* Plan + table détaillée */}
-        <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-[1fr_1fr] md:gap-16">
+        {/* Du trait à la maison — l'étude au trait mariée au plan technique */}
+        <div className="mt-20 grid gap-6 md:mt-28 md:grid-cols-2 md:gap-8">
           <Reveal>
-            <figure>
-              <div className="relative aspect-square w-full overflow-hidden border border-line bg-surface">
+            <figure className="group">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-paper">
                 <Image
-                  src="/assets/arko/plans/plan.jpg"
-                  alt="Plan de l'ARKO — T2 : chambre, salle de bain, séjour-cuisine"
+                  src="/assets/arko/sketch/arko-sketch.jpg"
+                  alt="Étude au trait de l'ARKO, posée dans son site boisé"
                   fill
-                  sizes="(max-width: 1024px) 92vw, 42vw"
-                  className="object-contain p-6"
+                  sizes="(max-width: 1024px) 92vw, 46vw"
+                  className="object-cover object-[center_64%] grayscale transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03] [filter:contrast(1.12)]"
                 />
+                <span className="absolute left-3 top-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
+                  L'étude
+                </span>
               </div>
               <figcaption className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted">
-                Plan T2 — chambre · bain · séjour-cuisine · terrasse
+                01 — Le trait d'origine, étude de volume
               </figcaption>
             </figure>
           </Reveal>
 
-          <Stagger className="font-mono text-sm">
-            {SPECS.map((s) => (
-              <StaggerItem key={s.k}>
-                <div className="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
-                  <span className="text-muted">{s.k}</span>
-                  <span className="text-right text-ink">{s.v}</span>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <Reveal delay={0.06}>
+            <figure className="group">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-ink bg-ink">
+                <Image
+                  src="/assets/arko/plans/plan.jpg"
+                  alt="Plan de l'ARKO — T2 : chambre, salle de bain, séjour-cuisine"
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 46vw"
+                  className="object-contain p-4 transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.02] md:p-6"
+                />
+                <span className="absolute left-3 top-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-canvas/70">
+                  Le plan
+                </span>
+              </div>
+              <figcaption className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted">
+                02 — Plan T2 · chambre · bain · séjour-cuisine · terrasse
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
+
+        {/* Table détaillée — resserrée sur 2 colonnes */}
+        <Stagger className="mt-12 font-mono text-sm md:mt-16 md:grid md:grid-cols-2 md:gap-x-16">
+          {SPECS.map((s) => (
+            <StaggerItem key={s.k}>
+              <div className="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+                <span className="text-muted">{s.k}</span>
+                <span className="text-right text-ink">{s.v}</span>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );
