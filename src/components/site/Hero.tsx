@@ -127,8 +127,8 @@ export function Hero() {
             >
               {BRAND.baseline}
             </motion.h2>
-            <p className="mt-3 font-mono text-xs text-muted">
-              {BRAND.area} · {BRAND.footprint} · livrée prête à vivre
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+              {BRAND.subline}
             </p>
           </div>
 

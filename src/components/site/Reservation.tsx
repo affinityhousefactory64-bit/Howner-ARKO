@@ -30,14 +30,14 @@ export function Reservation() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-4 text-balance kinetic [font-size:var(--text-h1)]">
-                {soldOut ? "Série 01 complète." : "Choisissez votre numéro."}
+                {soldOut
+                  ? "Série 01 complète."
+                  : "Réservez votre exemplaire numéroté."}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-md text-muted">
-                12 exemplaires numérotés, jamais plus. Une réservation engage
-                votre place avec un acompte de{" "}
-                {deposit.toLocaleString("fr-FR")} €.
+                Douze Arko sur ce cycle. Ni un de plus.
               </p>
             </Reveal>
 
@@ -138,8 +138,8 @@ function LegalNote() {
     <p className="mt-4 text-[0.68rem] leading-relaxed text-muted/80">
       {/* TODO LÉGAL — à valider par l'avocat : nature de la somme
           (arrhes/acompte), conditions de rétractation et remboursement. */}
-      Acompte de {BRAND.deposit.toLocaleString("fr-FR")} € à la réservation.
-      Nature de la somme et conditions de rétractation précisées dans les{" "}
+      Acompte de réservation de {BRAND.deposit.toLocaleString("fr-FR")} € —
+      remboursable. Conditions précisées dans les{" "}
       <a href="#" className="underline underline-offset-2 hover:text-ink">
         CGV
       </a>{" "}
@@ -181,9 +181,9 @@ function Waitlist() {
   const [sent, setSent] = useState(false);
   return (
     <div>
-      <p className="eyebrow mb-3">Liste d'attente</p>
+      <p className="eyebrow mb-3">Liste prioritaire</p>
       <h3 className="text-xl font-medium tracking-tight">
-        Les 12 sont réservées.
+        Les 12 sont pris ? Rejoignez la liste prioritaire.
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         Laissez votre email : vous serez prévenu·e en priorité pour la suite.

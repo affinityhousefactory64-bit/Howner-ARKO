@@ -170,8 +170,12 @@ export function CinematicReveal() {
 
         {/* Beats de texte */}
         <div className="pointer-events-none absolute inset-0">
-          <div className="container-page absolute left-1/2 top-[10vh] -translate-x-1/2">
-            <p className="eyebrow text-center text-canvas/55">La maison qui se révèle</p>
+          <div className="container-page absolute left-1/2 top-[9vh] -translate-x-1/2 text-center">
+            <p className="eyebrow text-canvas/55">La maison qui se révèle</p>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-canvas/55">
+              Structure, isolation, finitions — une vraie maison, à la bonne
+              échelle.
+            </p>
           </div>
           {BEATS.map((b) => (
             <Beat key={b.t} text={b.t} at={b.at} progress={scrollYProgress} />

@@ -37,7 +37,7 @@ export function Footer() {
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               Une maison compacte d'architecte, conçue avec notre architecte
-              intégrée et livrée prête à vivre. Fondée par Puigbo.
+              intégrée et livrée prête à vivre. Pays Basque — fondée par Puigbo.
             </p>
           </div>
 
@@ -65,6 +65,11 @@ export function Footer() {
             <a href="#" className="text-sm text-muted transition-colors hover:text-ink">Contact</a>
           </nav>
         </div>
+
+        <p className="border-t border-line py-6 text-center font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted/70">
+          HOWNER · ARKO · Série 01 · Pays Basque — Conçu avec notre architecte
+          intégrée
+        </p>
 
         <div className="flex flex-col gap-3 border-t border-line py-7 text-xs text-muted/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BRAND.maker}. Tous droits réservés.</p>

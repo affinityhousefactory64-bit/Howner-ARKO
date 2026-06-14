@@ -50,13 +50,13 @@ export function LandTool() {
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-4 max-w-3xl text-balance kinetic text-canvas/95 [font-size:var(--text-h1)]">
-            Est-ce possible chez vous ?
+            Votre terrain peut-il accueillir un Arko ?
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-md text-canvas/60">
-            Une adresse ou le lien d'une annonce suffit. On vérifie la parcelle,
-            le zonage et les règles d'urbanisme.
+            Collez une adresse ou un lien d'annonce. On vérifie le zonage, le
+            cadastre et l'accès.
           </p>
         </Reveal>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { PROCESS } from "@/lib/site";
+import { PROCESS, PROCESS_CONCLUSION } from "@/lib/site";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 /* Illustrations au trait. Règle absolue : la terrasse n'apparaît
@@ -28,26 +28,19 @@ const ART: Record<string, React.ReactNode> = {
       <path d="M22 50h62" stroke="var(--color-accent)" strokeWidth="1.4" />
     </svg>
   ),
-  // Grue : levage du volume SANS terrasse
+  // La pose : grue + dépose sur fondations, puis terrasse (posée en dernier)
   "03": (
     <svg viewBox="0 0 120 80" className="h-full w-full" fill="none">
-      <path d="M20 72V8h64" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M84 8l-8 6h12l-4-6z" fill="var(--color-accent)" opacity="0.0" />
-      <path d="M70 8v8" stroke="var(--color-accent)" strokeWidth="1.4" />
-      <rect x="56" y="40" width="34" height="20" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M70 16l-3 8M70 16l3 8" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M70 24v16" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-      <path d="M12 72h96" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  ),
-  // Posée : volume sur pilotis AVEC terrasse
-  "04": (
-    <svg viewBox="0 0 120 80" className="h-full w-full" fill="none">
-      <rect x="26" y="22" width="48" height="28" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M74 44h26v6H74" stroke="var(--color-accent)" strokeWidth="1.4" />
-      <path d="M26 50v8M74 50v8M50 50v8M100 50v6" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-      <path d="M14 66h94" stroke="currentColor" strokeWidth="1.4" />
-      <rect x="34" y="30" width="10" height="14" stroke="currentColor" strokeWidth="1.2" />
+      {/* flèche de grue */}
+      <path d="M12 70V12h44" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+      <path d="M44 12v6" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+      {/* volume posé sur pilotis */}
+      <rect x="30" y="30" width="44" height="24" stroke="currentColor" strokeWidth="1.4" />
+      {/* terrasse (apparaît à la pose) */}
+      <path d="M74 48h26v6H74" stroke="var(--color-accent)" strokeWidth="1.4" />
+      <path d="M30 54v8M74 54v8M52 54v8M100 54v6" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+      <path d="M16 68h92" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="38" y="38" width="9" height="12" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   ),
 };
@@ -65,7 +58,7 @@ export function Process() {
           </h2>
         </Reveal>
 
-        <Stagger className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+        <Stagger className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
           {PROCESS.map((p) => (
             <StaggerItem key={p.step} className="bg-surface">
               <div className="flex h-full flex-col p-7">
@@ -88,7 +81,12 @@ export function Process() {
         </Stagger>
 
         <Reveal delay={0.1}>
-          <p className="mt-6 max-w-xl text-xs text-muted">
+          <p className="mt-10 max-w-2xl text-balance text-xl font-medium leading-snug tracking-tight md:text-2xl">
+            {PROCESS_CONCLUSION}
+          </p>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <p className="mt-4 max-w-xl text-xs text-muted">
             La terrasse voyage à part et n'est posée qu'une fois la maison
             installée sur ses fondations.
           </p>

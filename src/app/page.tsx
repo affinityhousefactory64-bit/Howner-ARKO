@@ -1,5 +1,6 @@
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
+import { Manifesto } from "@/components/site/Manifesto";
 import { CinematicReveal } from "@/components/site/CinematicReveal";
 import { Discover } from "@/components/site/Discover";
 import { Process } from "@/components/site/Process";
@@ -15,6 +16,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Manifesto />
         <CinematicReveal />
         <Discover />
         <Process />

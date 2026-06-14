@@ -15,13 +15,18 @@ export const BRAND = {
   maker: "HOWNER",
   model: "ARKO",
   baseline: "Une maison. Réduite. Pas diminuée.",
+  subline: "40 m² d'architecte, livrés prêts à vivre. Série 01 — 12 exemplaires.",
   series: "Série 01",
   total: 12,
   reserved: 4, // jauge live (placeholder Phase 1, Supabase Realtime en Phase 4)
   deposit: DEPOSIT_EUR,
   area: "40 m²",
   footprint: "4 × 10 m",
+  location: "Pays Basque",
 } as const;
+
+export const MANIFESTO =
+  "On a retiré les mètres carrés superflus. Pas la lumière, pas la hauteur, pas le soin. Arko est pensée par notre architecte intégrée comme une maison entière — simplement plus juste.";
 
 export const NAV = [
   { label: "Découvrir", href: "#decouvrir" },
@@ -36,42 +41,42 @@ export const GALLERY = [
     id: "sejour",
     src: "/assets/arko/interior/kitchen.jpg",
     tag: "Séjour-cuisine",
-    title: "Le cœur, ouvert sur dehors",
-    text: "Cuisine îlot, plan en marbre, bandeau vitré qui cadre la forêt. Le bois clair tient tout l'espace.",
+    title: "Vivre grand dans le juste.",
+    text: "Cuisine îlot, plan en marbre, bandeau vitré sur le paysage. Le bois clair tient tout l'espace.",
   },
   {
     id: "ilot",
     src: "/assets/arko/interior/bathroom-detail.jpg",
     tag: "Le détail",
-    title: "Matières justes",
-    text: "Vasque pleine masse, chêne huilé, robinetterie fine. Rien de superflu, tout se touche.",
+    title: "Des matières que l'on touche.",
+    text: "Vasque pleine masse, chêne huilé, robinetterie fine. Rien de superflu.",
   },
   {
     id: "chambre",
     src: "/assets/arko/interior/bedroom.jpg",
     tag: "La chambre",
-    title: "Dormir dans le paysage",
-    text: "Une fenêtre cadrée comme un tableau, un lit qui flotte, la lumière du matin qui entre seule.",
+    title: "Le calme, cadré sur l'essentiel.",
+    text: "Une fenêtre comme un tableau, un lit qui flotte, la lumière du matin.",
   },
   {
     id: "bain",
     src: "/assets/arko/interior/bathroom.jpg",
     tag: "La salle de bain",
-    title: "Un sas de calme",
+    title: "Net, lumineux, sans superflu.",
     text: "Miroir rond, plan suspendu, porte coulissante sombre. Compacte, jamais étriquée.",
   },
   {
     id: "angle",
     src: "/assets/arko/exterior/arko-corner.jpg",
     tag: "L'angle vitré",
-    title: "La loggia en retrait",
-    text: "L'angle se creuse et s'ouvre en grand. Le dedans et le dehors n'ont plus de frontière.",
+    title: "Le dehors entre. La lumière reste.",
+    text: "L'angle se creuse et s'ouvre en grand. Plus de frontière entre dedans et dehors.",
   },
   {
     id: "terrasse",
     src: "/assets/arko/exterior/arko-rear.jpg",
     tag: "La terrasse",
-    title: "Posée sur la pente",
+    title: "Le prolongement, dehors.",
     text: "Terrasse bois sur pilotis, bandeau de fenêtres, volume net. Elle s'installe sans s'imposer.",
   },
 ] as const;
@@ -80,63 +85,57 @@ export const GALLERY = [
 export const PROCESS = [
   {
     step: "01",
-    title: "À l'atelier",
-    text: "Votre ARKO est assemblée et finie au sol, en intérieur. Vous suivez l'avancement.",
-    note: "Tout est posé : sols, cuisine, salle de bain.",
+    title: "L'atelier",
+    text: "Votre Arko est fabriquée entière, à l'abri, avec une précision d'atelier.",
+    note: "Délai maîtrisé, zéro aléa météo.",
   },
   {
     step: "02",
-    title: "Sur la route",
-    text: "Le volume part en une pièce, protégé, vers votre terrain. La terrasse voyage à part.",
-    note: "Aucun chantier long chez vous.",
+    title: "La route",
+    text: "Terminée, elle part en un seul bloc jusqu'à votre terrain.",
+    note: "La terrasse voyage à part.",
   },
   {
     step: "03",
-    title: "À la grue",
-    text: "Levage et pose sur fondations en quelques heures. Précis, propre, rapide.",
-    note: "Le terrain reste intact autour.",
-  },
-  {
-    step: "04",
-    title: "Posée. Vivante.",
-    text: "La terrasse est installée, les raccordements faits. Vous entrez. C'est chez vous.",
-    note: "Livrée prête à vivre.",
+    title: "La pose",
+    text: "Déposée à la grue sur ses fondations. En quelques heures, votre maison est là.",
+    note: "La terrasse est posée en dernier.",
   },
 ] as const;
+
+export const PROCESS_CONCLUSION =
+  "Vous ne vivez pas un chantier de plusieurs mois. Vous recevez une maison finie.";
 
 /* — Caractéristiques — */
 export const SPECS = [
   { k: "Surface habitable", v: "40 m²" },
-  { k: "Emprise", v: "4 × 10 m" },
+  { k: "Emprise", v: "4 × 10 m — un bloc" },
   { k: "Configuration", v: "T2 — séjour-cuisine, 1 chambre, salle de bain" },
-  { k: "Hauteur intérieure", v: "2,55 m" },
+  { k: "Livraison", v: "Prête à vivre" },
+  { k: "Délai", v: "6 à 8 semaines" },
+  { k: "Fondations", v: "Technopieux" },
   { k: "Toiture", v: "Plate, étanchéité multicouche" },
   { k: "Bardage", v: "Lames verticales, 4 teintes" },
   { k: "Vitrages", v: "Triple, angle vitré en retrait" },
   { k: "Isolation", v: "Renforcée, confort 4 saisons" },
   { k: "Terrasse", v: "Bois sur pilotis, intégrée" },
-  { k: "Fondations", v: "Plots ou longrines selon terrain" },
-  { k: "Livraison", v: "Prête à vivre, en une pose" },
   { k: "Série", v: "01 — 12 exemplaires numérotés" },
 ] as const;
 
 export const INCLUDED = [
-  "La maison finie : sols, murs, plafonds bois",
-  "Cuisine équipée, îlot et plan de travail",
-  "Salle de bain complète et WC",
-  "Vitrages, baie coulissante, angle en retrait",
-  "Isolation et étanchéité, confort 4 saisons",
-  "Terrasse bois et sa structure",
-  "Transport et levage à la grue",
-  "Pré-étude de faisabilité de votre terrain",
+  "La maison complète, prête à vivre",
+  "Cuisine & salle de bain équipées",
+  "Fondations technopieux",
+  "Raccordements jusqu'à 20 ml",
+  "Transport & pose",
 ] as const;
 
 export const ON_YOU = [
-  "Le terrain et son accès pour la grue",
-  "Les fondations (plots ou longrines)",
-  "Les raccordements aux réseaux en limite",
-  "Les démarches d'urbanisme (on vous guide)",
-  "L'aménagement extérieur autour de la maison",
+  "L'achat du terrain",
+  "Le terrassement & l'accès chantier",
+  "Les raccordements au-delà de 20 ml",
+  "L'aménagement extérieur",
+  "Taxes & autorisations",
 ] as const;
 
 /* — Configurateur — */

@@ -80,8 +80,7 @@ export function Configurator() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-md text-muted">
-            Chaque choix change l'aperçu en direct. Les baies et le volume
-            restent fidèles à l'ARKO.
+            Vous choisissez l'essentiel. On garde le reste juste.
           </p>
         </Reveal>
 
@@ -220,7 +219,7 @@ export function Configurator() {
               />
             </Group>
 
-            <Group label="Inclus, non modifiables">
+            <Group label="Signature Arko — non modifiable">
               <div className="flex flex-wrap gap-2.5">
                 <Locked label="Baies toute hauteur" />
                 <Locked label="Angle vitré en retrait" />
