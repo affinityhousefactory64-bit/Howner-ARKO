@@ -158,11 +158,12 @@ function GalleryPanel({
         )}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+      {/* Voile dégradé pour la lisibilité, quelle que soit l'image */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent" />
 
-      <div className="absolute inset-x-0 bottom-0">
+      <div className="absolute inset-x-0 bottom-0 [text-shadow:0_1px_22px_rgba(10,9,7,0.55)]">
         <div className="container-page pb-10 md:pb-14">
-          <div className="flex items-center justify-between border-t border-white/20 pt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-white/70">
+          <div className="flex items-center justify-between border-t border-canvas/30 pt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/85">
             <span>
               {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")} — {item.tag}
             </span>
@@ -175,11 +176,11 @@ function GalleryPanel({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 max-w-2xl text-xl font-medium leading-snug tracking-tight text-white md:text-3xl"
+            className="mt-3 max-w-2xl text-xl font-medium leading-snug tracking-tight text-canvas md:text-3xl"
           >
             {item.title}
           </motion.p>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-white/65">
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-canvas/85">
             {item.text}
           </p>
         </div>
