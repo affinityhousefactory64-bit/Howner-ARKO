@@ -129,11 +129,13 @@ function GalleryPanel({
     target: ref,
     offset: ["start end", "end start"],
   });
-  /* Scale-on-scroll léger (1 → 1.08) + parallax doux, cohérent sur toutes les
-     vues (photo ET vidéo). Transform GPU only ; reduced-motion → immobile.
-     Le wrapper déborde de 8 % pour qu'aucun bord n'apparaisse au parallax. */
+  /* Mouvement UNIQUEMENT sur les photos (scale 1 → 1.08 + parallax doux) :
+     les vidéos bougent déjà par leur contenu, on les laisse fixes (sinon le
+     scale les rend molles). Transform GPU only ; reduced-motion → immobile.
+     Le wrapper photo déborde de 8 % pour qu'aucun bord n'apparaisse au parallax. */
   const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const animate = !reduce && item.kind === "photo";
 
   const media =
     item.kind === "photo" ? (
@@ -168,11 +170,7 @@ function GalleryPanel({
 
   return (
     <div ref={ref} className="relative h-[100svh] w-full overflow-hidden bg-ink">
-      {reduce ? (
-        <div ref={visRef} className="absolute inset-0">
-          {media}
-        </div>
-      ) : (
+      {animate ? (
         <motion.div
           ref={visRef}
           style={{ y, scale }}
@@ -180,6 +178,10 @@ function GalleryPanel({
         >
           {media}
         </motion.div>
+      ) : (
+        <div ref={visRef} className="absolute inset-0">
+          {media}
+        </div>
       )}
 
       {/* Voile dégradé pour la lisibilité, quelle que soit l'image */}
