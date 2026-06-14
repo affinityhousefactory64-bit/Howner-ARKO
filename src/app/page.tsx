@@ -9,6 +9,7 @@ import { Price } from "@/components/site/Price";
 import { Included } from "@/components/site/Included";
 import { Configurator } from "@/components/site/Configurator";
 import { LandTool } from "@/components/site/LandTool";
+import { AvantPremiere } from "@/components/site/AvantPremiere";
 import { Reassurance } from "@/components/site/Reassurance";
 import { Reservation } from "@/components/site/Reservation";
 import { Faq } from "@/components/site/Faq";
@@ -31,6 +32,7 @@ export default function Home() {
         <Included />
         <Configurator />
         <LandTool />
+        <AvantPremiere />
         <Reassurance />
         <Reservation />
         <Faq />

@@ -112,7 +112,11 @@
       "Bash(ffmpeg -loglevel error -i public/assets/arko/video/film-master.mp4 -an -vf \"scale=1280:720,fps=30\" -c:v libx264 -crf 25 -g 8 -keyint_min 8 -sc_threshold 0 -preset medium -movflags +faststart -pix_fmt yuv420p public/assets/arko/video/film-scrub.mp4 -y)",
       "Bash(ffmpeg -loglevel error -ss 0.1 -i public/assets/arko/video/film-scrub.mp4 -frames:v 1 -vf scale=1280:720 -q:v 4 public/assets/arko/video/film-scrub-poster.jpg -y)",
       "Bash(ffprobe -v error -show_entries format=duration -of csv=p=0 public/assets/arko/video/film-scrub.mp4)",
-      "Bash(echo \"dur: $\\(ffprobe -v error -show_entries format=duration -of csv=p=0 public/assets/arko/video/film-scrub.mp4\\)\")"
+      "Bash(echo \"dur: $\\(ffprobe -v error -show_entries format=duration -of csv=p=0 public/assets/arko/video/film-scrub.mp4\\)\")",
+      "Bash(ffmpeg -loglevel error -ss 15 -i public/assets/arko/video/spot-16x9.mp4 -frames:v 1 -vf scale=1600:-2 -q:v 3 public/assets/arko/video/film-poster.jpg -y)",
+      "Bash(sed -i '' 's/009 — En confiance/010 — En confiance/' src/components/site/Reassurance.tsx)",
+      "Bash(sed -i '' 's/011 — Questions/012 — Questions/' src/components/site/Faq.tsx)",
+      "Bash(sed -i '' 's/012 — {BRAND.location}/013 — {BRAND.location}/' src/components/site/Footer.tsx)"
     ]
   }
 }
