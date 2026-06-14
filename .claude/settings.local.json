@@ -70,7 +70,28 @@
       "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/crepuscule.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/c8e50e8a-0a5b-4b98-8597-d2e604806d4b.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T095301Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=47a42fefe4e7bac242b31b136c6ab5ebc82cc1d3d2a30450983ca32409d70107' -w \"%{http_code}\\\\n\")",
       "Bash(ffmpeg -loglevel error -i _media/hero/crepuscule.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/crepuscule.mp4 -y)",
       "Bash(ffmpeg -loglevel error -ss 7.6 -i _media/hero/crepuscule.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/crepuscule-poster.jpg -y)",
-      "Bash(git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m 'Palier H1 — plan crépuscule \\(blue hour, lumières qui s'\\\\''allument, géométrie verrouillée\\) *)"
+      "Bash(git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m 'Palier H1 — plan crépuscule \\(blue hour, lumières qui s'\\\\''allument, géométrie verrouillée\\) *)",
+      "Bash(ffprobe -v error -show_entries format=duration -of csv=p=0 _media/hero/turntable.mp4)",
+      "Bash(ffmpeg -loglevel error -ss 0 -i _media/hero/turntable.mp4 -frames:v 1 -q:v 3 /tmp/p0_first.jpg)",
+      "Bash(ffmpeg -loglevel error -sseof -0.1 -i _media/hero/turntable.mp4 -frames:v 1 -q:v 3 /tmp/p0_last.jpg)",
+      "Read(//Users/affinity/.claude/skills/**)",
+      "Read(//Users/affinity/.claude/plugins/**)",
+      "Read(//Users/affinity/.claude/**)",
+      "Bash(python3 -)",
+      "Bash(ffmpeg -loglevel error -sseof -0.06 -i _media/hero/turntable.mp4 -frames:v 1 -q:v 2 _media/inputs/plan1-start.jpg -y)",
+      "Bash(python3 -c \"from PIL import Image; print\\('start frame', Image.open\\('_media/inputs/plan1-start.jpg'\\).size\\)\")",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/plan1-start.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/fe1f6452-c582-4eed-8ece-1514b1508588.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T113341Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=4d3bdcd55526f8f531c213eecbad3a5aa11c76c221625901fdd7fc09632aba22' -w \"%{http_code}\\\\n\")",
+      "Bash(curl -sS -o _media/inputs/plan1-end.jpg \"https://d8j0ntlcm91z4.cloudfront.net/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/hf_20260614_113421_8ffa966e-a449-4122-a691-c09e7f955b37.png\")",
+      "Bash(ffmpeg -loglevel error -sseof -0.06 -i _media/hero/plan1.mp4 -frames:v 1 -q:v 2 _media/inputs/plan2-start.jpg -y)",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/plan2-start.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/bfb935e0-d129-433d-b2b1-dee5a3f924d3.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T115119Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=61859891ef638766ff0b0dd60ff596f55b811b8350520ac725197336cb2a8f52' -w \"%{http_code}\\\\n\")",
+      "Bash(curl -sS -o _media/hero/plan2.mp4 \"https://d8j0ntlcm91z4.cloudfront.net/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/hf_20260614_115159_9c074deb-a928-46b4-ad6e-b63cf66f7d97.mp4\" -w \"%{http_code}\\\\n\")",
+      "Bash(ffmpeg -loglevel error -sseof -0.06 -i _media/hero/plan2.mp4 -frames:v 1 -q:v 2 _media/inputs/plan3-start.jpg -y)",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/plan3-start.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/a3727819-b65a-4bd4-9a6f-bb18f2d5d50a.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T120227Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=e6dd30922d4b3fbcd32ec7e57ed8ff3ec44d081185ae620aba348e6e18454d50' -w \"%{http_code}\\\\n\")",
+      "Bash(curl -sS -o _media/hero/plan3_try1.mp4 \"https://d8j0ntlcm91z4.cloudfront.net/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/hf_20260614_120326_c826b842-d897-4f29-bd13-5b8fa64bdc73.mp4\" -w \"%{http_code}\\\\n\")",
+      "Bash(ffmpeg -loglevel error -i _media/hero/turntable.mp4 -i _media/hero/plan1.mp4 -i _media/hero/plan2.mp4 -i _media/hero/plan3.mp4 -filter_complex \"[0:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[v0];[1:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[v1];[2:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[v2];[3:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[v3];[v0][v1][v2][v3]concat=n=4:v=1[out]\" -map \"[out]\" -an -c:v libx264 -crf 22 -preset medium -pix_fmt yuv420p _media/hero/master_a.mp4 -y)",
+      "Bash(ffprobe -v error -show_entries format=duration -of csv=p=0 _media/hero/master_a.mp4)",
+      "Bash(ffmpeg -loglevel error -i _media/hero/master_a.mp4 -i _media/hero/crepuscule.mp4 -filter_complex \"[0:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[a];[1:v]fps=30,scale=1920:1080,setsar=1,format=yuv420p[b];[a][b]xfade=transition=fade:duration=0.4:offset=31.73,format=yuv420p[out]\" -map \"[out]\" -an -c:v libx264 -crf 23 -preset medium -movflags +faststart -pix_fmt yuv420p public/assets/arko/video/film-master.mp4 -y)",
+      "Bash(ffprobe -v error -show_entries format=duration -of csv=p=0 public/assets/arko/video/film-master.mp4)"
     ]
   }
 }
