@@ -31,10 +31,30 @@ export const MANIFESTO =
 export const PROMISE =
   "Une maison d'architecte, livrée prête à vivre, en 12 semaines.";
 
-// Prix de base clé en main — jamais en dur (env, fallback 89 900 €).
+// Prix — base & livraison en env (jamais en dur), catalogue d'options en données.
 export const PRICING = {
   base: Number(process.env.NEXT_PUBLIC_ARKO_BASE_EUR ?? 89900),
   perM2: 2250,
+  terrassePerM2: 300,
+  delivery: {
+    grutage: Number(process.env.NEXT_PUBLIC_DELIVERY_GRUTAGE_EUR ?? 1440),
+    perKm: Number(process.env.NEXT_PUBLIC_DELIVERY_PER_KM_EUR ?? 5.4),
+    origin: "Bayonne",
+  },
+  options: [
+    { id: "cuisine_premium", label: "Pack Cuisine Premium", price: 4200 },
+    { id: "sdb_premium", label: "Pack Salle d'eau Premium", price: 3360 },
+    { id: "poele", label: "Poêle à bois", price: 5400 },
+    { id: "solaire", label: "Pack Solaire", price: 5880 },
+    { id: "domotique", label: "Pack Domotique", price: 2640 },
+  ],
+  // Couche 3 — frais terrain, à part, jamais dans le total maison.
+  landFees: [
+    { label: "Étude de sol G2", value: "dès 2 400 €" },
+    { label: "Assainissement (micro-station)", value: "dès 9 000 €" },
+    { label: "Raccordements · terrassement · accès grue", value: "sur étude" },
+    { label: "Permis + taxe d'aménagement", value: "selon commune" },
+  ],
 } as const;
 
 export const REASSURANCE = [

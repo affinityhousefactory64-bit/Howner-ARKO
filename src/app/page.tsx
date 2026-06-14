@@ -13,10 +13,11 @@ import { Reservation } from "@/components/site/Reservation";
 import { Faq } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
 import { StickyCta } from "@/components/site/StickyCta";
+import { ConfigProvider } from "@/components/site/config-store";
 
 export default function Home() {
   return (
-    <>
+    <ConfigProvider>
       <Nav />
       <main>
         <Hero />
@@ -34,6 +35,6 @@ export default function Home() {
       </main>
       <Footer />
       <StickyCta />
-    </>
+    </ConfigProvider>
   );
 }

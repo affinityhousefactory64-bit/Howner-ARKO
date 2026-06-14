@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BRAND, PRICING } from "@/lib/site";
+import { BRAND } from "@/lib/site";
 import { Button, Arrow } from "@/components/ui/Button";
 import { Gauge } from "@/components/ui/Gauge";
+import { useConfig, eur } from "./config-store";
 
 export function StickyCta() {
   const [show, setShow] = useState(false);
+  const { houseTotal } = useConfig();
 
   useEffect(() => {
     const onScroll = () => {
@@ -48,7 +50,7 @@ export function StickyCta() {
                   variant="mini"
                 />
                 <span className="hidden font-mono text-xs text-muted sm:block">
-                  dès {PRICING.base.toLocaleString("fr-FR")} € · acompte{" "}
+                  votre Arko {eur(houseTotal)} · acompte{" "}
                   {BRAND.deposit.toLocaleString("fr-FR")} €
                 </span>
               </div>

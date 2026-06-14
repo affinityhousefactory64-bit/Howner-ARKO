@@ -3,24 +3,21 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CONFIG, BRAND } from "@/lib/site";
+import { CONFIG, BRAND, PRICING } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Arrow } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
+import { useConfig, eur } from "./config-store";
 
 type View = "exterieur" | "cuisine" | "chambre" | "interieur";
 
 export function Configurator() {
-  const [cladding, setCladding] = useState<string>(CONFIG.cladding[0].id);
-  const [facade, setFacade] = useState<string>(CONFIG.kitchen[0].id);
-  const [bar, setBar] = useState<string>(CONFIG.bar[0].id);
-  const [bedroom, setBedroom] = useState<string>(CONFIG.bedroom[0].id);
-  const [interior, setInterior] = useState<string>(CONFIG.interior[0].id);
+  const c = useConfig();
   const [view, setView] = useState<View>("exterieur");
 
-  const claddingObj = CONFIG.cladding.find((c) => c.id === cladding)!;
-  const bedroomObj = CONFIG.bedroom.find((c) => c.id === bedroom)!;
-  const interiorObj = CONFIG.interior.find((c) => c.id === interior)!;
+  const claddingObj = CONFIG.cladding.find((x) => x.id === c.cladding)!;
+  const bedroomObj = CONFIG.bedroom.find((x) => x.id === c.bedroom)!;
+  const interiorObj = CONFIG.interior.find((x) => x.id === c.interior)!;
 
   const interiorPreview = useMemo(() => {
     switch (view) {
@@ -29,10 +26,10 @@ export function Configurator() {
           src: "/assets/arko/interior/kitchen.jpg",
           alt: "ARKO — cuisine îlot",
           filter:
-            facade === "clair"
+            c.facade === "clair"
               ? "brightness(1.16) contrast(0.93) saturate(0.92)"
               : "none",
-          caption: `Îlot façade ${facade === "clair" ? "claire" : "foncée"} · ${bar === "avec" ? "avec barre" : "sans barre"}`,
+          caption: `Îlot façade ${c.facade === "clair" ? "claire" : "foncée"} · ${c.bar === "avec" ? "avec barre" : "sans barre"}`,
         };
       case "chambre":
         return {
@@ -46,47 +43,50 @@ export function Configurator() {
           src: "/assets/arko/interior/kitchen.jpg",
           alt: "ARKO — ambiance intérieure",
           filter: interiorObj.filter,
-          caption:
-            interior === "bois" ? "Parois bois clair" : "Parois ton clair",
+          caption: c.interior === "bois" ? "Parois bois clair" : "Parois ton clair",
         };
       default:
         return null;
     }
-  }, [view, facade, bar, bedroomObj, interior, interiorObj]);
+  }, [view, c.facade, c.bar, c.interior, bedroomObj, interiorObj]);
 
   const caption =
     view === "exterieur"
       ? `Bardage ${claddingObj.label.toLowerCase()}`
       : interiorPreview!.caption;
-  const previewKey = `${view}-${cladding}-${facade}-${bedroom}-${interior}`;
+  const previewKey = `${view}-${c.facade}-${c.bar}-${c.bedroom}-${c.interior}`;
 
   return (
-    <section id="configurer" className="bg-surface py-20 md:py-28">
+    <section id="configurer" className="bg-surface py-24 md:py-36">
       <div className="container-page">
         <Reveal>
-          <p className="eyebrow">Configurer</p>
+          <div className="rule flex items-baseline justify-between pt-5">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              007 — Configurer
+            </span>
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              Devis indicatif
+            </span>
+          </div>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="mt-4 max-w-3xl text-balance kinetic [font-size:var(--text-h1)]">
+          <h2 className="editorial mt-12 max-w-3xl text-balance text-[2.4rem] leading-[1.02] text-ink md:mt-16 md:text-[5rem]">
             Faites-en la vôtre.
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="mt-5 max-w-md text-muted">
-            Vous choisissez l'essentiel. On garde le reste juste.
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
+            Vous choisissez l'essentiel, le total se calcule en direct.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-          {/* APERÇU dynamique */}
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          {/* APERÇU */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-canvas">
-              {/* fond studio léger */}
-              <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_15%,#ffffff_0%,#f1efe9_100%)]" />
-              {/* Aperçu — swap d'image (peaux Nano Banana / rendus photoréalistes) */}
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={view === "exterieur" ? `ext-${cladding}` : previewKey}
+                  key={view === "exterieur" ? `ext-${c.cladding}` : previewKey}
                   initial={{ opacity: 0, scale: 1.01 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
@@ -95,7 +95,7 @@ export function Configurator() {
                 >
                   {view === "exterieur" ? (
                     <Image
-                      src={`/assets/arko/skins/skin-${cladding}.jpg`}
+                      src={`/assets/arko/skins/skin-${c.cladding}.jpg`}
                       alt={`ARKO — bardage ${claddingObj.label}`}
                       fill
                       sizes="(max-width: 1024px) 92vw, 55vw"
@@ -113,13 +113,10 @@ export function Configurator() {
                   )}
                 </motion.div>
               </AnimatePresence>
-
               <div className="absolute bottom-3 left-3 z-10 rounded-full bg-canvas/90 px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink backdrop-blur">
                 {caption}
               </div>
             </div>
-
-            {/* onglets de vue */}
             <div className="mt-3 flex flex-wrap gap-2">
               {(
                 [
@@ -145,18 +142,18 @@ export function Configurator() {
             </div>
           </div>
 
-          {/* CONTRÔLES */}
-          <div className="flex flex-col gap-9">
-            <Group label="Bardage">
+          {/* CONTRÔLES + DEVIS */}
+          <div className="flex flex-col gap-8">
+            <Group label="Bardage — inclus">
               <div className="flex flex-wrap gap-2.5">
-                {CONFIG.cladding.map((c) => (
+                {CONFIG.cladding.map((x) => (
                   <Swatch
-                    key={c.id}
-                    active={cladding === c.id}
-                    hex={c.hex}
-                    label={c.label}
+                    key={x.id}
+                    active={c.cladding === x.id}
+                    hex={x.hex}
+                    label={x.label}
                     onClick={() => {
-                      setCladding(c.id);
+                      c.setCladding(x.id);
                       setView("exterieur");
                     }}
                   />
@@ -164,47 +161,60 @@ export function Configurator() {
               </div>
             </Group>
 
-            <Group label="Cuisine — îlot">
+            <Group label="Aménagements — inclus">
               <div className="flex flex-col gap-2.5">
-                <Chips
-                  options={CONFIG.kitchen}
-                  value={facade}
-                  onChange={(v) => {
-                    setFacade(v);
-                    setView("cuisine");
-                  }}
-                />
-                <Chips
-                  options={CONFIG.bar}
-                  value={bar}
-                  onChange={(v) => {
-                    setBar(v);
-                    setView("cuisine");
-                  }}
-                />
+                <Chips options={CONFIG.kitchen} value={c.facade} onChange={(v) => { c.setFacade(v); setView("cuisine"); }} />
+                <Chips options={CONFIG.bar} value={c.bar} onChange={(v) => { c.setBar(v); setView("cuisine"); }} />
+                <Chips options={CONFIG.bedroom} value={c.bedroom} onChange={(v) => { c.setBedroom(v); setView("chambre"); }} />
+                <Chips options={CONFIG.interior} value={c.interior} onChange={(v) => { c.setInterior(v); setView("interieur"); }} />
               </div>
             </Group>
 
-            <Group label="Chambre — coloris">
-              <Chips
-                options={CONFIG.bedroom}
-                value={bedroom}
-                onChange={(v) => {
-                  setBedroom(v);
-                  setView("chambre");
-                }}
-              />
-            </Group>
-
-            <Group label="Intérieur">
-              <Chips
-                options={CONFIG.interior}
-                value={interior}
-                onChange={(v) => {
-                  setInterior(v);
-                  setView("interieur");
-                }}
-              />
+            <Group label="Options — en supplément">
+              {/* Terrasse au m² */}
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+                <div>
+                  <p className="text-sm text-ink">Terrasse bois</p>
+                  <p className="font-mono text-[0.7rem] text-muted">
+                    {PRICING.terrassePerM2} €/m²
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    min={0}
+                    max={40}
+                    value={c.terrasseM2 || ""}
+                    onChange={(e) => c.setTerrasseM2(Math.max(0, Number(e.target.value) || 0))}
+                    placeholder="0"
+                    className="w-20 rounded-lg border border-line bg-surface px-3 py-2 text-right text-sm outline-none focus:border-accent"
+                  />
+                  <span className="font-mono text-xs text-muted">m²</span>
+                </div>
+              </div>
+              {/* Packs */}
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {PRICING.options.map((o) => {
+                  const on = c.options.includes(o.id);
+                  return (
+                    <button
+                      key={o.id}
+                      onClick={() => c.toggleOption(o.id)}
+                      className={cn(
+                        "flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-all",
+                        on
+                          ? "border-accent bg-accent/5 text-ink"
+                          : "border-line text-muted hover:border-ink/30 hover:text-ink",
+                      )}
+                    >
+                      <span>{o.label}</span>
+                      <span className="font-mono text-xs text-muted">
+                        +{o.price.toLocaleString("fr-FR")} €
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </Group>
 
             <Group label="Signature Arko — non modifiable">
@@ -215,20 +225,7 @@ export function Configurator() {
               </div>
             </Group>
 
-            <div className="mt-2 rounded-2xl border border-line bg-canvas p-6">
-              <p className="font-mono text-xs text-muted">Votre configuration</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink">
-                ARKO {BRAND.area} · bardage {claddingObj.label.toLowerCase()} ·
-                îlot façade {facade === "clair" ? "claire" : "foncée"} (
-                {bar === "avec" ? "avec" : "sans"} barre) · chambre{" "}
-                {bedroomObj.label.toLowerCase()} ·{" "}
-                {interior === "bois" ? "parois bois" : "parois claires"}
-              </p>
-              <Button href="#reserver" variant="accent" className="mt-5">
-                Réserver cette configuration
-                <Arrow />
-              </Button>
-            </div>
+            <Devis />
           </div>
         </div>
       </div>
@@ -236,47 +233,144 @@ export function Configurator() {
   );
 }
 
-function Group({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function Devis() {
+  const c = useConfig();
+  const selectedPacks = PRICING.options.filter((o) => c.options.includes(o.id));
+
+  return (
+    <div className="rounded-2xl border border-line bg-canvas p-6">
+      <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted">
+        Votre devis
+      </p>
+
+      {/* Couche 1 — la maison */}
+      <div className="mt-4 space-y-2 text-sm">
+        <Line k={`ARKO ${BRAND.area} — clé en main`} v={eur(PRICING.base)} />
+        {c.terrasseM2 > 0 && (
+          <Line
+            k={`Terrasse bois — ${c.terrasseM2} m²`}
+            v={"+ " + eur(c.terrasseM2 * PRICING.terrassePerM2)}
+            sub
+          />
+        )}
+        {selectedPacks.map((o) => (
+          <Line key={o.id} k={o.label} v={"+ " + eur(o.price)} sub />
+        ))}
+        <div className="flex items-baseline justify-between border-t border-line pt-3 font-medium">
+          <span>Votre Arko</span>
+          <span className="font-mono">{eur(c.houseTotal)} TTC</span>
+        </div>
+      </div>
+
+      {/* Couche 2 — livraison */}
+      <div className="mt-5 border-t border-line pt-4">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm text-ink">Livraison & pose</p>
+            <p className="font-mono text-[0.68rem] text-muted">
+              {eur(PRICING.delivery.grutage)} + {PRICING.delivery.perKm.toString().replace(".", ",")} €/km · depuis {PRICING.delivery.origin}
+            </p>
+          </div>
+          <span className="font-mono text-sm">
+            {c.delivery != null ? eur(c.delivery) : "à estimer"}
+          </span>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <input
+            type="number"
+            min={0}
+            value={c.distanceKm ?? ""}
+            onChange={(e) =>
+              c.setDistanceKm(e.target.value === "" ? null : Math.max(0, Number(e.target.value)))
+            }
+            placeholder="distance depuis Bayonne"
+            className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-accent"
+          />
+          <span className="font-mono text-xs text-muted">km</span>
+        </div>
+        <p className="mt-1.5 font-mono text-[0.65rem] text-muted">
+          Auto-calculée depuis votre adresse via l'outil terrain.
+        </p>
+      </div>
+
+      {/* Total */}
+      <div className="mt-5 rounded-xl bg-ink p-4 text-canvas">
+        <div className="flex items-baseline justify-between">
+          <span className="text-sm text-canvas/70">Votre Arko</span>
+          <span className="font-mono">{eur(c.houseTotal)} TTC</span>
+        </div>
+        <div className="mt-1 flex items-baseline justify-between">
+          <span className="text-sm text-canvas/70">+ Livraison estimée</span>
+          <span className="font-mono">
+            {c.delivery != null ? eur(c.delivery) : "—"}
+          </span>
+        </div>
+        {c.delivery != null && (
+          <div className="mt-2 flex items-baseline justify-between border-t border-canvas/15 pt-2">
+            <span className="font-medium">Total estimé</span>
+            <span className="editorial text-xl">{eur(c.grandTotal)}</span>
+          </div>
+        )}
+      </div>
+
+      {/* Couche 3 — frais terrain, à part */}
+      <div className="mt-5 border-t border-line pt-4">
+        <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted">
+          À prévoir — frais de terrain (hors total)
+        </p>
+        <div className="mt-3 space-y-1.5 text-xs">
+          {PRICING.landFees.map((f) => (
+            <div key={f.label} className="flex items-baseline justify-between gap-4">
+              <span className="text-muted">{f.label}</span>
+              <span className="text-right font-mono text-ink/70">{f.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <Button href="#reserver" variant="accent" className="mt-6 w-full justify-center">
+        Réserver cette configuration
+        <Arrow />
+      </Button>
+      <p className="mt-3 font-mono text-[0.62rem] leading-relaxed text-muted">
+        Estimation indicative — document non contractuel, devis définitif après
+        visite. Validité 3 mois. TVA 20 %.
+      </p>
+    </div>
+  );
+}
+
+function Line({ k, v, sub }: { k: string; v: string; sub?: boolean }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4">
+      <span className={sub ? "text-muted" : "text-ink"}>{k}</span>
+      <span className="font-mono text-ink">{v}</span>
+    </div>
+  );
+}
+
+function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-line pt-5">
-      <p className="eyebrow mb-3">{label}</p>
+      <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted mb-3">
+        {label}
+      </p>
       {children}
     </div>
   );
 }
 
-function Swatch({
-  active,
-  hex,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  hex: string;
-  label: string;
-  onClick: () => void;
-}) {
+function Swatch({ active, hex, label, onClick }: { active: boolean; hex: string; label: string; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
       className={cn(
         "group flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-sm transition-all",
-        active
-          ? "border-accent bg-accent/5 text-ink"
-          : "border-line text-muted hover:border-ink/30 hover:text-ink",
+        active ? "border-accent bg-accent/5 text-ink" : "border-line text-muted hover:border-ink/30 hover:text-ink",
       )}
     >
       <span
-        className={cn(
-          "h-6 w-6 rounded-full ring-1 ring-inset ring-black/10 transition-transform",
-          active && "scale-105",
-        )}
+        className={cn("h-6 w-6 rounded-full ring-1 ring-inset ring-black/10 transition-transform", active && "scale-105")}
         style={{ backgroundColor: hex }}
       />
       {label}
@@ -301,9 +395,7 @@ function Chips<T extends { id: string; label: string }>({
           onClick={() => onChange(o.id)}
           className={cn(
             "rounded-full border px-4 py-2 text-sm transition-all",
-            value === o.id
-              ? "border-accent bg-accent/5 text-ink"
-              : "border-line text-muted hover:border-ink/30 hover:text-ink",
+            value === o.id ? "border-accent bg-accent/5 text-ink" : "border-line text-muted hover:border-ink/30 hover:text-ink",
           )}
         >
           {o.label}

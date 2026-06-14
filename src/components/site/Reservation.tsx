@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BRAND } from "@/lib/site";
+import { BRAND, CONFIG, PRICING } from "@/lib/site";
 import { Gauge } from "@/components/ui/Gauge";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Arrow } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
+import { useConfig, eur } from "./config-store";
 
 export function Reservation() {
   const { reserved, total, deposit } = BRAND;
@@ -44,6 +45,8 @@ export function Reservation() {
             <div className="mt-10">
               <Gauge reserved={reserved} total={total} />
             </div>
+
+            <ConfigRecap />
           </div>
 
           {/* Droite : sélecteur + formulaire */}
@@ -118,6 +121,57 @@ export function Reservation() {
   );
 }
 
+function ConfigRecap() {
+  const c = useConfig();
+  const claddingLabel =
+    CONFIG.cladding.find((x) => x.id === c.cladding)?.label ?? "";
+  const packs = PRICING.options
+    .filter((o) => c.options.includes(o.id))
+    .map((o) => o.label);
+  const extras = [
+    c.terrasseM2 > 0 ? `terrasse ${c.terrasseM2} m²` : null,
+    ...packs,
+  ].filter(Boolean);
+
+  return (
+    <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
+      <div className="flex items-baseline justify-between">
+        <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted">
+          Votre configuration
+        </p>
+        <a
+          href="#configurer"
+          className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent"
+        >
+          Ajuster →
+        </a>
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-ink">
+        ARKO {BRAND.area} · bardage {claddingLabel.toLowerCase()}
+        {extras.length ? ` · ${extras.join(" · ")}` : ""}
+      </p>
+      <div className="mt-4 space-y-1.5 border-t border-line pt-3 font-mono text-sm">
+        <div className="flex items-baseline justify-between">
+          <span className="text-muted">Votre Arko</span>
+          <span className="text-ink">{eur(c.houseTotal)} TTC</span>
+        </div>
+        <div className="flex items-baseline justify-between">
+          <span className="text-muted">Livraison estimée</span>
+          <span className="text-ink">
+            {c.delivery != null ? eur(c.delivery) : "à estimer"}
+          </span>
+        </div>
+        {c.delivery != null && (
+          <div className="flex items-baseline justify-between border-t border-line pt-2">
+            <span className="font-medium text-ink">Total estimé</span>
+            <span className="text-ink">{eur(c.grandTotal)}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Field({
   name,
   type = "text",
@@ -156,6 +210,7 @@ function LegalNote() {
 }
 
 function Confirmation({ slot }: { slot: number | null }) {
+  const { houseTotal, delivery } = useConfig();
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -174,8 +229,10 @@ function Confirmation({ slot }: { slot: number | null }) {
         {slot
           ? `Le n°${String(slot).padStart(2, "0")} vous est pré-attribué. `
           : ""}
-        En version finale, le paiement sécurisé de l'acompte confirmera votre
-        réservation. On vous recontacte sous 24 h.
+        Configuration : ARKO {BRAND.area} — votre Arko {eur(houseTotal)} TTC
+        {delivery != null ? ` + livraison ${eur(delivery)}` : ""}. En version
+        finale, le paiement sécurisé de l'acompte confirmera votre réservation.
+        On vous recontacte sous 24 h.
       </p>
       <p className="mt-4 font-mono text-[0.68rem] text-muted/70">
         Aperçu — aucun paiement n'est encore activé.
