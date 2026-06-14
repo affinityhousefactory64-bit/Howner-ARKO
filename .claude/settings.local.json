@@ -66,7 +66,11 @@
       "Bash(sed -i '' 's/004 — Le parcours/003 — Le parcours/' src/components/site/Process.tsx)",
       "Bash(sed -i '' 's/006 — Caractéristiques/004 — Caractéristiques/' src/components/site/Specs.tsx)",
       "Bash(sed -i '' 's/007 — Le périmètre/006 — Le périmètre/' src/components/site/Included.tsx)",
-      "Bash(sed -i '' 's/007 — En confiance/009 — En confiance/' src/components/site/Reassurance.tsx)"
+      "Bash(sed -i '' 's/007 — En confiance/009 — En confiance/' src/components/site/Reassurance.tsx)",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/crepuscule.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/c8e50e8a-0a5b-4b98-8597-d2e604806d4b.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T095301Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=47a42fefe4e7bac242b31b136c6ab5ebc82cc1d3d2a30450983ca32409d70107' -w \"%{http_code}\\\\n\")",
+      "Bash(ffmpeg -loglevel error -i _media/hero/crepuscule.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/crepuscule.mp4 -y)",
+      "Bash(ffmpeg -loglevel error -ss 7.6 -i _media/hero/crepuscule.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/crepuscule-poster.jpg -y)",
+      "Bash(git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m 'Palier H1 — plan crépuscule \\(blue hour, lumières qui s'\\\\''allument, géométrie verrouillée\\) *)"
     ]
   }
 }
