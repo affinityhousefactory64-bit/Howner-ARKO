@@ -57,7 +57,9 @@
       "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/interieur.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/3d70bada-f2c5-4fb4-b4a5-923006a41255.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T084035Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=2aa76f649762d31bf0bdb8d77f916e11aecd92d23da58661be2b2f0f90e1628b' -w \"%{http_code}\\\\n\")",
       "Bash(ffmpeg -loglevel error -i _media/hero/interieur.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/interieur.mp4 -y)",
       "Bash(ffmpeg -loglevel error -ss 6 -i _media/hero/interieur.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/interieur-poster.jpg -y)",
-      "Bash(git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m 'Palier B — intérieur dolly \\(séjour-cuisine bois, golden, layout verrouillé\\) *)"
+      "Bash(git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m 'Palier B — intérieur dolly \\(séjour-cuisine bois, golden, layout verrouillé\\) *)",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/skin-base.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/272fb455-513f-4fde-a0c7-6dd4744acaf6.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T084908Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=91eba8b6256c573fe001147b70611c6f8fc972d6db1d9125396748d7b69b3802' -w \"%{http_code}\\\\n\")",
+      "mcp__d35b3bcd-6d22-4863-afa3-98bb182ff072__generate_image"
     ]
   }
 }
