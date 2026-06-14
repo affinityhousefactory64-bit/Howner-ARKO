@@ -51,6 +51,12 @@ body {
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv01";
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent; /* pas de flash bleu au tap mobile */
+}
+
+/* Veuves/orphelines : tout le texte courant se répartit proprement */
+p {
+  text-wrap: pretty;
 }
 
 /* Lenis */
@@ -69,6 +75,37 @@ html.lenis body {
 ::selection {
   background: var(--color-accent);
   color: #fff;
+}
+
+/* Focus clavier visible (AA) — anneau accent, jamais au clic souris.
+   Pas de border-radius ici : l'outline suit déjà le rayon de l'élément. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Scrollbar discrète, tons chauds (cohérence DA) */
+html {
+  scrollbar-color: #d3cab8 var(--color-canvas);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #d3cab8;
+  border-radius: 999px;
+  border: 3px solid var(--color-canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c1b6a0;
 }
 
 /* Utilitaires de composition */
