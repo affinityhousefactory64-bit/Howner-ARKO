@@ -84,10 +84,13 @@ export function Configurator() {
           {/* APERÇU */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-canvas">
-              <AnimatePresence mode="wait">
+              {/* initial={false} : le 1er aperçu s'affiche instantanément (jamais de
+                  boîte vide au chargement). Pas de mode="wait" : les deux images se
+                  chevauchent en fondu, donc aucun vide pendant un changement de peau. */}
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={view === "exterieur" ? `ext-${c.cladding}` : previewKey}
-                  initial={{ opacity: 0, scale: 1.01 }}
+                  initial={{ opacity: 0, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
