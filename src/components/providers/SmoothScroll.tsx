@@ -21,6 +21,9 @@ export default function SmoothScroll({
       touchMultiplier: 1.6,
     });
 
+    // exposé pour scroll programmatique (tests/preview) et debug
+    (window as unknown as { lenis?: Lenis }).lenis = lenis;
+
     let raf = 0;
     const loop = (time: number) => {
       lenis.raf(time);
