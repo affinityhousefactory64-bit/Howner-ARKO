@@ -1,17 +1,31 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { BRAND } from "@/lib/site";
 import { Button, Arrow } from "@/components/ui/Button";
+
+// Hero 3D chargé côté client ; le cutout sert de LCP instantané.
+const HeroCanvas = dynamic(() => import("@/components/arko3d/HeroCanvas"), {
+  ssr: false,
+  loading: () => <HeroFallback />,
+});
+
+function HeroFallback() {
+  return (
+    <Image
+      src="/assets/arko/exterior/arko-cutout.png"
+      alt="La maison ARKO — cube anthracite à angle vitré, terrasse bois"
+      width={1600}
+      height={1200}
+      priority
+      sizes="(max-width: 768px) 94vw, 1100px"
+      className="h-full w-full object-contain drop-shadow-[0_40px_60px_rgba(21,20,15,0.12)]"
+    />
+  );
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -25,26 +39,10 @@ export function Hero() {
   const wordY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
-  // Parallaxe au pointeur
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const tx = useSpring(mx, { stiffness: 60, damping: 18 });
-  const ty = useSpring(my, { stiffness: 60, damping: 18 });
-
   return (
     <section
       id="top"
       ref={ref}
-      onMouseMove={(e) => {
-        if (reduce) return;
-        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-        mx.set(((e.clientX - r.left) / r.width - 0.5) * 26);
-        my.set(((e.clientY - r.top) / r.height - 0.5) * 16);
-      }}
-      onMouseLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 md:pt-28"
     >
       {/* Rail haut : eyebrow + méta */}
@@ -102,22 +100,15 @@ export function Hero() {
 
         <motion.div
           style={{ y: houseY }}
-          className="relative z-10 w-[min(94vw,1100px)]"
+          className="relative z-10 h-[min(62vh,560px)] w-[min(96vw,1180px)]"
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
         >
-          <motion.div style={{ x: tx, y: ty }}>
-            <Image
-              src="/assets/arko/exterior/arko-cutout.png"
-              alt="La maison ARKO — cube anthracite à angle vitré, terrasse bois"
-              width={1600}
-              height={1200}
-              priority
-              sizes="(max-width: 768px) 94vw, 1100px"
-              className="h-auto w-full drop-shadow-[0_40px_60px_rgba(21,20,15,0.12)]"
-            />
-          </motion.div>
+          <HeroCanvas />
+          <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted/70">
+            glissez pour explorer
+          </span>
         </motion.div>
       </div>
 

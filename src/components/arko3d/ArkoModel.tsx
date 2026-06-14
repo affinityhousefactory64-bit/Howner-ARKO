@@ -25,13 +25,13 @@ const zB = -D / 2; // -2 (arrière)
 const floorTop = LIFT;
 const wallTop = LIFT + H;
 
-// Loggia (angle vitré en retrait), coin avant-gauche
-const LOG_X = xL + 2.4; // -2.6 : limite droite de la loggia
-const LOG_Z = zF - 1.4; // +0.6 : fond vitré (recul de 1,4 m)
+// Loggia (angle vitré en retrait), coin avant-gauche — chambre agrandie (40 m²)
+const LOG_X = xL + 2.9; // -2.1 : limite droite de la loggia (chambre plus large)
+const LOG_Z = zF - 1.5; // +0.5 : fond vitré (recul de 1,5 m)
 
-// Baie coulissante (séjour)
-const BAY_X0 = 0.6;
-const BAY_X1 = 4.2;
+// Baie coulissante (séjour-cuisine ouvert, étiré vers la droite)
+const BAY_X0 = 0.3;
+const BAY_X1 = 4.5;
 const BAY_TOP = floorTop + 2.25;
 
 // Bandeau de fenêtres (arrière)
@@ -258,8 +258,8 @@ export function ArkoModel({
         <Box name="loggia-vitre-fond" position={[(xL + LOG_X) / 2, wallTop / 2 + floorTop / 2, LOG_Z]} size={[LOG_X - xL, H, 0.05]} material={M.glass} castShadow={false} />
         {/* vitrage latéral gauche (angle) */}
         <Box name="loggia-vitre-cote" position={[xL + WT / 2, wallTop / 2 + floorTop / 2, (LOG_Z + zF) / 2]} size={[0.05, H, zF - LOG_Z]} material={M.glass} castShadow={false} />
-        {/* sol béton de la loggia (légèrement plus bas) */}
-        <Box name="loggia-sol" position={[(xL + LOG_X) / 2, floorTop - 0.04, (LOG_Z + zF + 0.6) / 2]} size={[LOG_X - xL, 0.08, zF - LOG_Z + 0.6]} material={M.concrete} />
+        {/* sol béton de la loggia (affleurant, léger seuil vers la terrasse) */}
+        <Box name="loggia-sol" position={[(xL + LOG_X) / 2, floorTop - 0.05, (LOG_Z + zF) / 2]} size={[LOG_X - xL, 0.06, zF - LOG_Z]} material={M.concrete} />
       </group>
 
       {/* ---------- TOIT (dalle + acrotère bardé) ---------- */}
@@ -291,12 +291,14 @@ export function ArkoModel({
       {/* ---------- MOBILIER (repères, à travers le verre) ---------- */}
       {showInterior && (
         <group name="mobilier">
-          {/* lit (chambre, dans la loggia) */}
-          <Box name="lit" position={[xL + 1.1, floorTop + 0.28, zB + 1.2]} size={[1.6, 0.45, 2.0]} material={M.dark} castShadow={false} />
-          {/* bloc cuisine (le long du mur arrière, à droite) */}
-          <Box name="cuisine-ilot" position={[2.2, floorTop + 0.45, zB + 0.5]} size={[3.2, 0.9, 0.7]} material={M.dark} castShadow={false} />
-          {/* bloc salle de bain (centre) */}
-          <Box name="bloc-bain" position={[-0.6, floorTop + 1.1, -0.1]} size={[1.5, 2.2, 1.8]} material={M.wood} castShadow={false} />
+          {/* lit (chambre agrandie, côté loggia) */}
+          <Box name="lit" position={[xL + 1.25, floorTop + 0.28, zB + 1.25]} size={[1.8, 0.45, 2.1]} material={M.dark} castShadow={false} />
+          {/* bloc salle de bain (cœur, entre chambre et séjour) */}
+          <Box name="bloc-bain" position={[-1.0, floorTop + 1.1, -0.2]} size={[1.4, 2.2, 1.9]} material={M.wood} castShadow={false} />
+          {/* cuisine : linéaire le long du mur arrière (séjour-cuisine étiré) */}
+          <Box name="cuisine-ilot" position={[2.6, floorTop + 0.45, zB + 0.45]} size={[4.0, 0.9, 0.65]} material={M.dark} castShadow={false} />
+          {/* îlot/table bas dans le séjour ouvert */}
+          <Box name="ilot" position={[2.9, floorTop + 0.42, 0.6]} size={[1.8, 0.85, 0.8]} material={M.dark} castShadow={false} />
         </group>
       )}
     </group>
