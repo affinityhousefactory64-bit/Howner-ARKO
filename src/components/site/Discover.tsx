@@ -69,6 +69,15 @@ const PANELS: Panel[] = [
     title: "Le prolongement, dehors.",
     text: "Terrasse bois sur pilotis, bandeau de fenêtres, volume net.",
   },
+  {
+    id: "crepuscule",
+    kind: "video",
+    src: "/assets/arko/video/crepuscule.mp4",
+    poster: "/assets/arko/video/crepuscule-poster.jpg",
+    tag: "L'heure bleue",
+    title: "La nuit tombe. La lumière reste.",
+    text: "Au crépuscule, l'angle vitré devient une lanterne dans les pins.",
+  },
 ];
 
 export function Discover() {
