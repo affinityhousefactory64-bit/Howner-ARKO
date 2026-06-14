@@ -119,6 +119,14 @@ export function Configurator() {
               <div className="absolute bottom-3 left-3 z-10 rounded-full bg-canvas/90 px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink backdrop-blur">
                 {caption}
               </div>
+              {/* Honnêteté : les intérieurs sont des ambiances (filtres), pas
+                  des rendus exacts de chaque choix. L'extérieur, lui, est un
+                  vrai rendu par bardage → pas de badge. */}
+              {view !== "exterieur" && (
+                <div className="absolute right-3 top-3 z-10 rounded-full bg-ink/80 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-canvas backdrop-blur">
+                  Ambiance indicative
+                </div>
+              )}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {(

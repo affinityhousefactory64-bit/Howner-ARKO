@@ -30,13 +30,14 @@ function haversineKm(aLat: number, aLon: number, bLat: number, bLon: number) {
 
 const STEPS = [
   "Localisation de l'adresse (BAN)",
-  "Identification de la parcelle (cadastre IGN)",
-  "Lecture du zonage d'urbanisme (GPU)",
-  "Emprise 4 × 10 m + accès grue",
+  "Calcul de la distance de livraison",
+  "Repérage de la commune",
+  "Zonage & constructibilité — confirmés avec l'architecte",
 ];
 
 type Result = {
   feu: Feu;
+  title: string;
   label: string;
   km: number | null;
   delivery: number | null;
@@ -69,6 +70,7 @@ export function LandTool() {
         setStep(STEPS.length);
         setResult({
           feu: "amber",
+          title: "Annonce reçue",
           label: "Annonce reçue",
           km: null,
           delivery: null,
@@ -91,7 +93,8 @@ export function LandTool() {
       if (!f) {
         setResult({
           feu: "red",
-          label: "Adresse introuvable",
+          title: "Adresse introuvable",
+          label: value,
           km: null,
           delivery: null,
           zone: "—",
@@ -117,21 +120,21 @@ export function LandTool() {
       // Distance -> auto-remplit le champ km du devis
       c.setDistanceKm(km);
 
-      // Feu (pré-analyse indicative dégradée à partir du géocodage)
+      // Honnêteté : tant que le zonage réel (GPU/IGN) n'est pas branché, on ne
+      // délivre AUCUN feu vert « constructible ». La distance est réelle ; la
+      // constructibilité reste explicitement à confirmer avec l'architecte.
       const precise = p.type === "housenumber" || p.type === "street";
-      const feu: Feu = precise && p.score > 0.5 ? "green" : "amber";
 
       setResult({
-        feu,
+        feu: "amber",
+        title: "Distance estimée",
         label: p.label,
         km,
         delivery,
-        zone:
-          feu === "green"
-            ? "Parcelle localisée en secteur a priori constructible."
-            : "Adresse au niveau commune — précisez la parcelle.",
-        note:
-          "Zonage (U/AU vs A/N), ABF/SPR et servitudes confirmés en validation finale.",
+        zone: "Constructibilité à confirmer avec notre architecte intégrée.",
+        note: precise
+          ? "Le zonage (U/AU vs A/N), l'ABF/SPR et les servitudes sont vérifiés avec vous avant tout engagement."
+          : "Adresse localisée au niveau commune — précisez la parcelle pour affiner la distance.",
       });
       setPhase("done");
     } catch {
@@ -139,6 +142,7 @@ export function LandTool() {
       setPhase("done");
       setResult({
         feu: "amber",
+        title: "Service indisponible",
         label: value,
         km: null,
         delivery: null,
@@ -306,12 +310,6 @@ function ResultPanel({ result }: { result: Result }) {
       : result.feu === "amber"
         ? "bg-amber-400"
         : "bg-red-500";
-  const title =
-    result.feu === "green"
-      ? "A priori favorable"
-      : result.feu === "red"
-        ? "À revoir"
-        : "À étudier ensemble";
 
   return (
     <motion.div
@@ -322,7 +320,7 @@ function ResultPanel({ result }: { result: Result }) {
     >
       <div className="flex items-center gap-3">
         <span className={cn("h-2.5 w-2.5 rounded-full", dot)} />
-        <p className="font-medium">{title}</p>
+        <p className="font-medium">{result.title}</p>
       </div>
       <p className="mt-2 text-sm text-canvas/75">{result.label}</p>
       <p className="mt-1 text-sm leading-relaxed text-canvas/55">{result.zone}</p>
@@ -348,9 +346,9 @@ function ResultPanel({ result }: { result: Result }) {
       <p className="mt-3 text-xs leading-relaxed text-canvas/60">{result.note}</p>
 
       <div className="mt-4">
-        {result.feu === "green" ? (
+        {result.km != null ? (
           <Button href="#configurer" variant="accent">
-            Configurer & réserver
+            Configurer mon ARKO
             <Arrow />
           </Button>
         ) : (

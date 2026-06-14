@@ -124,7 +124,29 @@
       "Bash(sed -i '' 's|text-canvas/45|text-canvas/60|g' src/components/site/Reassurance.tsx)",
       "Bash(sed -i '' 's|text-canvas/45|text-canvas/60|g' src/components/site/Footer.tsx)",
       "Bash(sed -i '' 's|text-muted/80|text-muted|g; s|text-muted/70|text-muted|g' src/components/site/Reservation.tsx)",
-      "Bash(sed -i '' 's|text-canvas/40|text-canvas/60|g; s|text-canvas/45|text-canvas/60|g' src/components/site/LandTool.tsx)"
+      "Bash(sed -i '' 's|text-canvas/40|text-canvas/60|g; s|text-canvas/45|text-canvas/60|g' src/components/site/LandTool.tsx)",
+      "Bash(curl -sS -o _media/inputs/still-atelier.jpg \"https://d8j0ntlcm91z4.cloudfront.net/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/hf_20260614_135054_ca8d4a58-bd12-4600-8acc-d5ea37d56efe.png\" -w \"atelier %{http_code}\\\\n\")",
+      "Bash(curl -sS -o _media/inputs/still-pose.jpg \"https://d8j0ntlcm91z4.cloudfront.net/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/hf_20260614_135117_a81a4cc8-176b-4bbb-a3dc-adeac00a4ec1.png\" -w \"pose %{http_code}\\\\n\")",
+      "Bash(npx tsc *)",
+      "Bash(git commit -q -m 'FIX 3 — configurateur : aperçu extérieur jamais vide *)",
+      "Bash(git commit -q -m 'FIX 4 — caractéristiques : plan net + désirable, marié au croquis *)",
+      "Bash(git commit -q -m 'FIX 5 — parcours sobre, sans imagerie à risque + nettoyage GALLERY *)",
+      "Bash(git commit -q -m 'ENRICH — crépuscule en 7e vue de clôture de Découvrir *)",
+      "Bash(curl -s -o /dev/null -w \"sketch-ink: %{http_code} %{content_type} %{size_download}b\\\\n\" \"http://localhost:3010/_next/image?url=%2Fassets%2Farko%2Fsketch%2Farko-sketch-ink.jpg&w=1080&q=75\")",
+      "Bash(git commit -q -m 'FIX 4 \\(suite\\) — croquis lisible : trait encre étiré sur argile *)",
+      "Bash(npx -y lighthouse@latest http://localhost:3011 --preset=desktop --only-categories=performance,accessibility,best-practices,seo --chrome-flags=\"--headless=new --no-sandbox\" --output=json --output-path=/tmp/lh.json --quiet)",
+      "Bash(echo \"exit $?\")",
+      "Bash(node -e \"const r=require\\('/tmp/lh.json'\\);const c=r.categories;for\\(const k in c\\)console.log\\(k.padEnd\\(16\\), Math.round\\(c[k].score*100\\)\\);const a=r.audits;console.log\\('---'\\);console.log\\('LCP', a['largest-contentful-paint'].displayValue\\);console.log\\('CLS', a['cumulative-layout-shift'].displayValue\\);console.log\\('TBT', a['total-blocking-time'].displayValue\\);console.log\\('FCP', a['first-contentful-paint'].displayValue\\);\")",
+      "Bash(node -e ' *)",
+      "Bash(xargs ls -la)",
+      "Bash(awk '{print int\\($5/1024\\)\"KB\", $NF}')",
+      "Bash(git commit -q -m 'Polish global — focus AA, lazy-load vidéos, veuves/orphelines, scrollbar *)",
+      "Bash(git commit -q -m 'docs — PASSATION_RICHARD.md : points de câblage back *)",
+      "Bash(lsof -ti:3011)",
+      "Bash(git rm *)",
+      "Bash(npx -y lighthouse@latest http://localhost:3011 --preset=desktop --only-categories=performance,accessibility,best-practices,seo --chrome-flags=\"--headless=new --no-sandbox\" --output=json --output-path=/tmp/lhf.json --quiet)",
+      "Bash(node -e \"const r=require\\('/tmp/lhf.json'\\);const c=r.categories;console.log\\('perf',Math.round\\(c.performance.score*100\\),'a11y',Math.round\\(c.accessibility.score*100\\),'bp',Math.round\\(c['best-practices'].score*100\\),'seo',Math.round\\(c.seo.score*100\\),'| LCP',r.audits['largest-contentful-paint'].displayValue,'CLS',r.audits['cumulative-layout-shift'].displayValue\\)\")",
+      "Bash(git commit -q -m 'Anti-slop final — numérotation, honnêteté terrain/configurateur, code mort *)"
     ]
   }
 }

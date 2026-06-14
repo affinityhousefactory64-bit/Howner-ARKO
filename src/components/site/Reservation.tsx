@@ -23,14 +23,21 @@ export function Reservation() {
   return (
     <section id="reserver" className="bg-surface py-20 md:py-28">
       <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <Reveal>
+          <div className="rule flex items-baseline justify-between pt-5">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              011 — Réserver
+            </span>
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              Série 01
+            </span>
+          </div>
+        </Reveal>
+        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           {/* Gauche : promesse + jauge */}
           <div>
-            <Reveal>
-              <p className="eyebrow">Réserver</p>
-            </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-4 text-balance kinetic [font-size:var(--text-h1)]">
+              <h2 className="text-balance kinetic [font-size:var(--text-h1)]">
                 {soldOut
                   ? "Série 01 complète."
                   : "Réservez votre exemplaire numéroté."}
