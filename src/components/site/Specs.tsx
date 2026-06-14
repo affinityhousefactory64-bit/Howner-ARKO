@@ -51,13 +51,13 @@ export function Specs() {
         <div className="mt-20 grid gap-6 md:mt-28 md:grid-cols-2 md:gap-8">
           <Reveal>
             <figure className="group">
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-paper">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-[#efe7d6]">
                 <Image
-                  src="/assets/arko/sketch/arko-sketch.jpg"
+                  src="/assets/arko/sketch/arko-sketch-ink.jpg"
                   alt="Étude au trait de l'ARKO, posée dans son site boisé"
                   fill
                   sizes="(max-width: 1024px) 92vw, 46vw"
-                  className="object-cover object-[center_64%] grayscale transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03] [filter:contrast(1.12)]"
+                  className="object-cover object-[center_64%] transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
                 />
                 <span className="absolute left-3 top-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
                   L'étude
