@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CONFIG, BRAND } from "@/lib/site";
@@ -8,7 +9,13 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button, Arrow } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
+const ConfiguratorCanvas = dynamic(
+  () => import("@/components/arko3d/ConfiguratorCanvas"),
+  { ssr: false },
+);
+
 type View = "exterieur" | "cuisine" | "chambre" | "interieur";
+type CladdingId = "anthracite" | "gris" | "bleu" | "vert";
 
 export function Configurator() {
   const [cladding, setCladding] = useState<string>(CONFIG.cladding[0].id);
@@ -84,67 +91,22 @@ export function Configurator() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-canvas">
               {/* fond studio léger */}
               <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_15%,#ffffff_0%,#f1efe9_100%)]" />
+              {/* Extérieur : modèle 3D live (recoloration instantanée) */}
+              <div
+                className={cn(
+                  "absolute inset-0 transition-opacity duration-500",
+                  view === "exterieur" ? "opacity-100" : "pointer-events-none opacity-0",
+                )}
+              >
+                <ConfiguratorCanvas cladding={cladding as CladdingId} />
+                <span className="pointer-events-none absolute bottom-3 right-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted/70">
+                  glissez pour tourner
+                </span>
+              </div>
+
+              {/* Cuisine / Chambre / Intérieur : rendus photoréalistes */}
               <AnimatePresence mode="wait">
-                {view === "exterieur" ? (
-                  <motion.div
-                    key={previewKey}
-                    initial={{ opacity: 0, scale: 1.01 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-6 md:inset-10"
-                  >
-                    {/* Maison de base */}
-                    <Image
-                      src="/assets/arko/exterior/arko-cutout.png"
-                      alt={`ARKO — bardage ${claddingObj.label}`}
-                      fill
-                      sizes="(max-width: 1024px) 80vw, 45vw"
-                      className="object-contain"
-                    />
-                    {/* Teinte (luminance préservée) */}
-                    {claddingObj.tint && (
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          backgroundColor: claddingObj.tint,
-                          mixBlendMode: "color",
-                          WebkitMaskImage:
-                            "url(/assets/arko/exterior/arko-cutout.png)",
-                          maskImage:
-                            "url(/assets/arko/exterior/arko-cutout.png)",
-                          WebkitMaskSize: "contain",
-                          maskSize: "contain",
-                          WebkitMaskRepeat: "no-repeat",
-                          maskRepeat: "no-repeat",
-                          WebkitMaskPosition: "center",
-                          maskPosition: "center",
-                        }}
-                      />
-                    )}
-                    {/* Éclaircissement pour les teintes claires */}
-                    {claddingObj.lift > 0 && (
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          backgroundColor: "#ffffff",
-                          opacity: claddingObj.lift,
-                          mixBlendMode: "soft-light",
-                          WebkitMaskImage:
-                            "url(/assets/arko/exterior/arko-cutout.png)",
-                          maskImage:
-                            "url(/assets/arko/exterior/arko-cutout.png)",
-                          WebkitMaskSize: "contain",
-                          maskSize: "contain",
-                          WebkitMaskRepeat: "no-repeat",
-                          maskRepeat: "no-repeat",
-                          WebkitMaskPosition: "center",
-                          maskPosition: "center",
-                        }}
-                      />
-                    )}
-                  </motion.div>
-                ) : (
+                {view !== "exterieur" && (
                   <motion.div
                     key={previewKey}
                     initial={{ opacity: 0, scale: 1.01 }}

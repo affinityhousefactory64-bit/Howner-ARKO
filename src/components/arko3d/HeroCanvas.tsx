@@ -10,10 +10,12 @@ import {
   Center,
 } from "@react-three/drei";
 import { ArkoModel } from "./ArkoModel";
+import { useVisible } from "./useVisible";
 
 /* Hero 3D : l'ARKO flotte sur le canevas, tourne lentement, draggable.
    Canvas transparent (alpha) -> se fond dans la page. */
 export default function HeroCanvas() {
+  const { ref, visible } = useVisible<HTMLDivElement>();
   const [reduce, setReduce] = useState(false);
   // Cadrage adapté : on recule sur les écrans étroits (portrait).
   const [cam] = useState<{ position: [number, number, number]; fov: number }>(
@@ -29,8 +31,10 @@ export default function HeroCanvas() {
   }, []);
 
   return (
+    <div ref={ref} className="h-full w-full">
     <Canvas
       shadows
+      frameloop={visible ? "always" : "never"}
       dpr={[1, 2]}
       camera={cam}
       gl={{ alpha: true, antialias: true, toneMappingExposure: 1.12 }}
@@ -87,5 +91,6 @@ export default function HeroCanvas() {
         enableDamping
       />
     </Canvas>
+    </div>
   );
 }

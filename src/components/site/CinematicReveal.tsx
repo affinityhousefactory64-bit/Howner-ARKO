@@ -18,6 +18,7 @@ import {
 } from "@react-three/drei";
 import * as THREE from "three";
 import { ArkoModel } from "@/components/arko3d/ArkoModel";
+import { useVisible } from "@/components/arko3d/useVisible";
 
 /* ============================================================
    « La maison qui se révèle » — voyage caméra scrubbé au scroll :
@@ -123,6 +124,7 @@ function Beat({
 
 export function CinematicReveal() {
   const ref = useRef<HTMLDivElement>(null);
+  const { ref: visRef, visible } = useVisible<HTMLDivElement>();
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -155,9 +157,10 @@ export function CinematicReveal() {
       ref={ref}
       className="relative h-[420vh] bg-ink"
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div ref={visRef} className="sticky top-0 h-screen overflow-hidden">
         <Canvas
           shadows
+          frameloop={visible ? "always" : "never"}
           dpr={[1, 2]}
           camera={{ position: [-15, 6.5, 17], fov: 38 }}
           gl={{ alpha: true, antialias: true, toneMappingExposure: 1.12 }}
