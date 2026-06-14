@@ -1,42 +1,71 @@
 "use client";
 
 import Image from "next/image";
-import { SPECS, INCLUDED, ON_YOU } from "@/lib/site";
+import { SPECS } from "@/lib/site";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+
+const KEY_FIGURES = [
+  { v: "40 m²", k: "habitable" },
+  { v: "4 × 10 m", k: "un bloc" },
+  { v: "6–8 sem", k: "délai" },
+  { v: "Technopieux", k: "fondations" },
+] as const;
 
 export function Specs() {
   return (
-    <section id="specs" className="bg-canvas py-20 md:py-28">
+    <section id="specs" className="bg-canvas py-24 md:py-36">
       <div className="container-page">
         <Reveal>
-          <p className="eyebrow">Caractéristiques</p>
+          <div className="rule flex items-baseline justify-between pt-5">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              006 — Caractéristiques
+            </span>
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              T2 · prête à vivre
+            </span>
+          </div>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="mt-4 max-w-3xl text-balance kinetic [font-size:var(--text-h1)]">
-            Tout est pensé. Rien n'est en trop.
+          <h2 className="editorial mt-12 max-w-4xl text-balance text-[2.4rem] leading-[1.02] text-ink md:mt-16 md:text-[5rem]">
+            Pensé au millimètre.
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* Plan */}
+        {/* Chiffres-clés — composition typographique */}
+        <Stagger className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-24 md:grid-cols-4">
+          {KEY_FIGURES.map((f) => (
+            <StaggerItem key={f.k}>
+              <div className="border-t border-line pt-4">
+                <p className="editorial text-[2.2rem] leading-none text-ink md:text-[3.2rem]">
+                  {f.v}
+                </p>
+                <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted">
+                  {f.k}
+                </p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+
+        {/* Plan + table détaillée */}
+        <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-[1fr_1fr] md:gap-16">
           <Reveal>
             <figure>
-              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface">
+              <div className="relative aspect-square w-full overflow-hidden border border-line bg-surface">
                 <Image
                   src="/assets/arko/plans/plan.jpg"
                   alt="Plan de l'ARKO — T2 : chambre, salle de bain, séjour-cuisine"
                   fill
                   sizes="(max-width: 1024px) 92vw, 42vw"
-                  className="object-contain p-4"
+                  className="object-contain p-6"
                 />
               </div>
-              <figcaption className="mt-3 font-mono text-xs text-muted">
-                Plan T2 — chambre · salle de bain · séjour-cuisine · terrasse
+              <figcaption className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted">
+                Plan T2 — chambre · bain · séjour-cuisine · terrasse
               </figcaption>
             </figure>
           </Reveal>
 
-          {/* Table mono */}
           <Stagger className="font-mono text-sm">
             {SPECS.map((s) => (
               <StaggerItem key={s.k}>
@@ -48,60 +77,7 @@ export function Specs() {
             ))}
           </Stagger>
         </div>
-
-        {/* Inclus / À votre charge */}
-        <div className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
-          <div className="bg-surface p-8 md:p-10">
-            <p className="eyebrow text-accent">Inclus</p>
-            <ul className="mt-5 space-y-3">
-              {INCLUDED.map((i) => (
-                <li key={i} className="flex gap-3 text-sm leading-relaxed">
-                  <Check />
-                  <span>{i}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="bg-surface p-8 md:p-10">
-            <p className="eyebrow">À votre charge</p>
-            <ul className="mt-5 space-y-3">
-              {ON_YOU.map((i) => (
-                <li key={i} className="flex gap-3 text-sm leading-relaxed text-muted">
-                  <Dot />
-                  <span>{i}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
-  );
-}
-
-function Check() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      className="mt-0.5 shrink-0 text-accent"
-      aria-hidden
-    >
-      <path
-        d="M3 8.5l3.2 3.2L13 5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function Dot() {
-  return (
-    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full border border-muted/50" />
   );
 }

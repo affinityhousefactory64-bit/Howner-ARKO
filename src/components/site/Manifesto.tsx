@@ -24,7 +24,7 @@ export function Manifesto() {
               Pas la lumière, pas la hauteur, pas le soin.
             </span>{" "}
             Arko est pensée par notre architecte intégrée comme une maison
-            entière — <span className="text-accent">simplement plus juste.</span>
+            entière — simplement plus juste.
           </p>
         </Reveal>
       </div>

@@ -13,7 +13,7 @@ const ART: Record<string, React.ReactNode> = {
       <path d="M54 46h52" stroke="currentColor" strokeWidth="1.3" />
       <rect x="62" y="54" width="12" height="20" stroke="currentColor" strokeWidth="1.1" />
       <path d="M22 92h116" stroke="currentColor" strokeWidth="1.3" />
-      <path d="M42 33l38-19 38 19" stroke="var(--color-accent)" strokeWidth="1.3" />
+      <path d="M42 33l38-19 38 19" stroke="currentColor" strokeWidth="1.3" />
     </svg>
   ),
   // Route : volume SANS terrasse sur la remorque
@@ -25,7 +25,7 @@ const ART: Record<string, React.ReactNode> = {
       <path d="M16 78v-11h13l8 11" stroke="currentColor" strokeWidth="1.3" />
       <circle cx="44" cy="83" r="6.5" stroke="currentColor" strokeWidth="1.3" />
       <circle cx="122" cy="83" r="6.5" stroke="currentColor" strokeWidth="1.3" />
-      <path d="M30 68h82" stroke="var(--color-accent)" strokeWidth="1.3" />
+      <path d="M30 68h82" stroke="currentColor" strokeWidth="1.3" />
     </svg>
   ),
   // La pose : sur fondations, AVEC terrasse (apparaît ici)
@@ -34,7 +34,7 @@ const ART: Record<string, React.ReactNode> = {
       <path d="M16 96V16h58" stroke="currentColor" strokeWidth="0.8" opacity="0.3" />
       <path d="M58 16v8" stroke="currentColor" strokeWidth="0.8" opacity="0.3" />
       <rect x="40" y="40" width="58" height="32" stroke="currentColor" strokeWidth="1.3" />
-      <path d="M98 64h36v8H98" stroke="var(--color-accent)" strokeWidth="1.3" />
+      <path d="M98 64h36v8H98" stroke="currentColor" strokeWidth="1.3" />
       <path d="M40 72v10M98 72v10M69 72v10M134 72v8" stroke="currentColor" strokeWidth="0.9" opacity="0.5" />
       <path d="M20 90h124" stroke="currentColor" strokeWidth="1.3" />
       <rect x="50" y="50" width="12" height="16" stroke="currentColor" strokeWidth="1.1" />
@@ -74,7 +74,7 @@ export function Process() {
                 </div>
                 <h3 className="editorial mt-7 text-2xl text-ink">{p.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
-                <p className="mt-auto pt-5 font-mono text-[0.7rem] uppercase tracking-wider text-accent">
+                <p className="mt-auto pt-5 font-mono text-[0.7rem] uppercase tracking-wider text-muted">
                   {p.note}
                 </p>
               </div>
