@@ -108,7 +108,11 @@
       "Bash(ffmpeg -loglevel error -i _media/hero/film-vert.mp4 -i _media/hero/endcard-vert.mp4 -i _media/audio/trackA.m4a -filter_complex \"[0:v]fps=30,setsar=1,format=yuv420p[f];[1:v]fps=30,setsar=1,format=yuv420p[c];[f][c]xfade=transition=fade:duration=0.5:offset=39.2667[v];[2:a]afade=t=in:st=0:d=0.4,afade=t=out:st=39.07:d=4.4,atrim=0:43.47[a]\" -map \"[v]\" -map \"[a]\" -c:v libx264 -crf 23 -preset medium -movflags +faststart -pix_fmt yuv420p -c:a aac -b:a 192k public/assets/arko/video/spot-9x16.mp4 -y)",
       "Bash(ffmpeg -loglevel error -i public/assets/arko/video/film-master.mp4 -i _media/audio/trackA.m4a -filter_complex \"[1:a]afade=t=in:st=0:d=0.4,afade=t=out:st=37.27:d=2.5,atrim=0:39.7667[a]\" -map \"0:v\" -map \"[a]\" -c:v libx264 -crf 23 -preset medium -movflags +faststart -pix_fmt yuv420p -c:a aac -b:a 192k public/assets/arko/video/spot-16x9-nocard.mp4 -y)",
       "Bash(ffmpeg -loglevel error -i _media/hero/film-vert.mp4 -i _media/audio/trackA.m4a -filter_complex \"[1:a]afade=t=in:st=0:d=0.4,afade=t=out:st=37.27:d=2.5,atrim=0:39.7667[a]\" -map \"0:v\" -map \"[a]\" -c:v libx264 -crf 23 -preset medium -movflags +faststart -pix_fmt yuv420p -c:a aac -b:a 192k public/assets/arko/video/spot-9x16-nocard.mp4 -y)",
-      "Bash(rm -rf public/_preview-audio)"
+      "Bash(rm -rf public/_preview-audio)",
+      "Bash(ffmpeg -loglevel error -i public/assets/arko/video/film-master.mp4 -an -vf \"scale=1280:720,fps=30\" -c:v libx264 -crf 25 -g 8 -keyint_min 8 -sc_threshold 0 -preset medium -movflags +faststart -pix_fmt yuv420p public/assets/arko/video/film-scrub.mp4 -y)",
+      "Bash(ffmpeg -loglevel error -ss 0.1 -i public/assets/arko/video/film-scrub.mp4 -frames:v 1 -vf scale=1280:720 -q:v 4 public/assets/arko/video/film-scrub-poster.jpg -y)",
+      "Bash(ffprobe -v error -show_entries format=duration -of csv=p=0 public/assets/arko/video/film-scrub.mp4)",
+      "Bash(echo \"dur: $\\(ffprobe -v error -show_entries format=duration -of csv=p=0 public/assets/arko/video/film-scrub.mp4\\)\")"
     ]
   }
 }
