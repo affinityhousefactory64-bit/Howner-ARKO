@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CONFIG, BRAND } from "@/lib/site";
@@ -9,13 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button, Arrow } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
-const ConfiguratorCanvas = dynamic(
-  () => import("@/components/arko3d/ConfiguratorCanvas"),
-  { ssr: false },
-);
-
 type View = "exterieur" | "cuisine" | "chambre" | "interieur";
-type CladdingId = "anthracite" | "gris" | "bleu" | "vert";
 
 export function Configurator() {
   const [cladding, setCladding] = useState<string>(CONFIG.cladding[0].id);
@@ -90,30 +83,25 @@ export function Configurator() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-canvas">
               {/* fond studio léger */}
               <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_15%,#ffffff_0%,#f1efe9_100%)]" />
-              {/* Extérieur : modèle 3D live (recoloration instantanée) */}
-              <div
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-500",
-                  view === "exterieur" ? "opacity-100" : "pointer-events-none opacity-0",
-                )}
-              >
-                <ConfiguratorCanvas cladding={cladding as CladdingId} />
-                <span className="pointer-events-none absolute bottom-3 right-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted/70">
-                  glissez pour tourner
-                </span>
-              </div>
-
-              {/* Cuisine / Chambre / Intérieur : rendus photoréalistes */}
+              {/* Aperçu — swap d'image (peaux Nano Banana / rendus photoréalistes) */}
               <AnimatePresence mode="wait">
-                {view !== "exterieur" && (
-                  <motion.div
-                    key={previewKey}
-                    initial={{ opacity: 0, scale: 1.01 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0"
-                  >
+                <motion.div
+                  key={view === "exterieur" ? `ext-${cladding}` : previewKey}
+                  initial={{ opacity: 0, scale: 1.01 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0"
+                >
+                  {view === "exterieur" ? (
+                    <Image
+                      src={`/assets/arko/skins/skin-${cladding}.jpg`}
+                      alt={`ARKO — bardage ${claddingObj.label}`}
+                      fill
+                      sizes="(max-width: 1024px) 92vw, 55vw"
+                      className="object-cover"
+                    />
+                  ) : (
                     <Image
                       src={interiorPreview!.src}
                       alt={interiorPreview!.alt}
@@ -122,8 +110,8 @@ export function Configurator() {
                       className="object-cover"
                       style={{ filter: interiorPreview!.filter }}
                     />
-                  </motion.div>
-                )}
+                  )}
+                </motion.div>
               </AnimatePresence>
 
               <div className="absolute bottom-3 left-3 z-10 rounded-full bg-canvas/90 px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink backdrop-blur">

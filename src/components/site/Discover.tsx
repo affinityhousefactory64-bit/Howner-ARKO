@@ -3,15 +3,77 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { GALLERY } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { useVisible } from "@/components/arko3d/useVisible";
 
-/* « Découvrir » — galerie plein cadre, une image par écran, ratio cinéma,
-   parallaxe lente, légende mono discrète. Pas de grille de vignettes. */
+type Panel = {
+  id: string;
+  kind: "video" | "photo";
+  src: string;
+  poster?: string;
+  tag: string;
+  title: string;
+  text: string;
+};
+
+/* Séquence curatée : films Higgsfield + photos, une vue plein cadre par écran. */
+const PANELS: Panel[] = [
+  {
+    id: "ecrin",
+    kind: "video",
+    src: "/assets/arko/video/aerien.mp4",
+    poster: "/assets/arko/video/aerien-poster.jpg",
+    tag: "L'écrin",
+    title: "Posée dans la forêt.",
+    text: "Un volume net dans les pins, au petit matin.",
+  },
+  {
+    id: "sejour",
+    kind: "video",
+    src: "/assets/arko/video/interieur.mp4",
+    poster: "/assets/arko/video/interieur-poster.jpg",
+    tag: "Séjour-cuisine",
+    title: "Vivre grand dans le juste.",
+    text: "Cuisine îlot, plan en marbre, bandeau vitré sur le paysage.",
+  },
+  {
+    id: "chambre",
+    kind: "photo",
+    src: "/assets/arko/interior/bedroom.jpg",
+    tag: "La chambre",
+    title: "Le calme, cadré sur l'essentiel.",
+    text: "Une fenêtre comme un tableau, la lumière du matin.",
+  },
+  {
+    id: "bain",
+    kind: "photo",
+    src: "/assets/arko/interior/bathroom.jpg",
+    tag: "La salle de bain",
+    title: "Net, lumineux, sans superflu.",
+    text: "Miroir rond, plan suspendu. Compacte, jamais étriquée.",
+  },
+  {
+    id: "loggia",
+    kind: "video",
+    src: "/assets/arko/video/loggia.mp4",
+    poster: "/assets/arko/video/loggia-poster.jpg",
+    tag: "L'angle vitré",
+    title: "Le dehors entre. La lumière reste.",
+    text: "La loggia se creuse et s'ouvre en grand.",
+  },
+  {
+    id: "terrasse",
+    kind: "photo",
+    src: "/assets/arko/exterior/arko-rear.jpg",
+    tag: "La terrasse",
+    title: "Le prolongement, dehors.",
+    text: "Terrasse bois sur pilotis, bandeau de fenêtres, volume net.",
+  },
+];
+
 export function Discover() {
   return (
     <section id="decouvrir" className="bg-canvas">
-      {/* Titre de section (un seul grand titre) */}
       <div className="container-page py-24 md:py-36">
         <Reveal>
           <div className="rule flex items-baseline justify-between pt-5">
@@ -19,7 +81,7 @@ export function Discover() {
               003 — Découvrir
             </span>
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              {GALLERY.length} vues
+              {PANELS.length} vues
             </span>
           </div>
         </Reveal>
@@ -30,14 +92,13 @@ export function Discover() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
-            Six regards sur l'ARKO. Faites défiler — une vue par écran.
+            Faites défiler — une vue par écran.
           </p>
         </Reveal>
       </div>
 
-      {/* Panneaux plein cadre */}
-      {GALLERY.map((item, i) => (
-        <GalleryPanel key={item.id} item={item} index={i + 1} total={GALLERY.length} />
+      {PANELS.map((p, i) => (
+        <GalleryPanel key={p.id} item={p} index={i + 1} total={PANELS.length} />
       ))}
     </section>
   );
@@ -48,11 +109,12 @@ function GalleryPanel({
   index,
   total,
 }: {
-  item: (typeof GALLERY)[number];
+  item: Panel;
   index: number;
   total: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { ref: visRef, visible } = useVisible<HTMLDivElement>("300px");
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -62,27 +124,51 @@ function GalleryPanel({
 
   return (
     <div ref={ref} className="relative h-[100svh] w-full overflow-hidden bg-ink">
-      <motion.div style={{ y }} className="absolute inset-[-7%]">
-        <Image
-          src={item.src}
-          alt={item.title}
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-      </motion.div>
+      <div ref={visRef} className="absolute inset-0">
+        {item.kind === "photo" ? (
+          <motion.div style={{ y }} className="absolute inset-[-7%]">
+            <Image
+              src={item.src}
+              alt={item.title}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+        ) : visible ? (
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            poster={item.poster}
+          >
+            <source src={item.src} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            src={item.poster!}
+            alt={item.title}
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        )}
+      </div>
 
-      {/* scrim pour la légende */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
 
-      {/* légende mono discrète + intro courte */}
       <div className="absolute inset-x-0 bottom-0">
         <div className="container-page pb-10 md:pb-14">
           <div className="flex items-center justify-between border-t border-white/20 pt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-white/70">
             <span>
               {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")} — {item.tag}
             </span>
-            <span className="hidden sm:block">ARKO · Série 01</span>
+            <span className="hidden sm:block">
+              {item.kind === "video" ? "Film" : "Vue"} · ARKO
+            </span>
           </div>
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 16 }}

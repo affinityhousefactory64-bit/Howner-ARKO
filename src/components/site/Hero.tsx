@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { BRAND } from "@/lib/site";
@@ -66,27 +65,30 @@ export function Hero() {
         </h1>
       </div>
 
-      {/* Média — turntable (poster ; vidéo Higgsfield en Phase médias) */}
+      {/* Média — turntable vidéo (boucle muette, poster fallback) */}
       <div className="relative flex flex-1 items-center justify-center">
-        <motion.div
+        <motion.figure
           style={{ y: mediaY, scale: mediaScale }}
-          className="relative h-[44vh] w-[min(92vw,1000px)] md:h-[50vh]"
+          className="relative aspect-video w-[min(94vw,1120px)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
         >
-          <Image
-            src="/assets/arko/exterior/arko-cutout.png"
-            alt="La maison ARKO — cube anthracite à angle vitré, terrasse bois"
-            fill
-            priority
-            sizes="(max-width: 768px) 92vw, 1000px"
-            className="object-contain drop-shadow-[0_50px_70px_rgba(26,23,20,0.14)]"
-          />
-        </motion.div>
-        <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted/70">
-          Vue 360° — modèle Série 01
-        </span>
+          <video
+            className="h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/assets/arko/video/turntable-poster.jpg"
+          >
+            <source src="/assets/arko/video/turntable.mp4" type="video/mp4" />
+          </video>
+          <figcaption className="pointer-events-none absolute bottom-3 left-4 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/80">
+            Vue 360° — modèle Série 01
+          </figcaption>
+        </motion.figure>
       </div>
 
       {/* Rail bas — baseline + CTA + jauge */}
