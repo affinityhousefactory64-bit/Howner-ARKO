@@ -78,7 +78,7 @@ export function Discover() {
         <Reveal>
           <div className="rule flex items-baseline justify-between pt-5">
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              003 — Découvrir
+              002 — Découvrir
             </span>
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
               {PANELS.length} vues

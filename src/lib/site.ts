@@ -28,6 +28,57 @@ export const BRAND = {
 export const MANIFESTO =
   "On a retiré les mètres carrés superflus. Pas la lumière, pas la hauteur, pas le soin. Arko est pensée par notre architecte intégrée comme une maison entière — simplement plus juste.";
 
+export const PROMISE =
+  "Une maison d'architecte, livrée prête à vivre, en 12 semaines.";
+
+// Prix de base clé en main — jamais en dur (env, fallback 89 900 €).
+export const PRICING = {
+  base: Number(process.env.NEXT_PUBLIC_ARKO_BASE_EUR ?? 89900),
+  perM2: 2250,
+} as const;
+
+export const REASSURANCE = [
+  {
+    t: "Notre architecte intégrée",
+    d: "Chaque ARKO est dessinée et suivie par notre architecte intégrée, de l'esquisse à la pose.",
+  },
+  {
+    t: "Le savoir-faire d'atelier",
+    d: "Montée et finie au sol, à l'abri. Une précision d'atelier, un délai maîtrisé de 12 semaines.",
+  },
+  {
+    t: "Acompte remboursable",
+    d: "Vous réservez votre numéro avec 1 500 € remboursables. Sans engagement de construction.",
+  },
+  {
+    t: "Après votre réservation",
+    d: "Prochaine étape : 30 min en visio avec notre architecte intégrée pour valider votre projet.",
+  },
+] as const;
+
+export const FAQ = [
+  {
+    q: "Quel est le délai ?",
+    a: "12 semaines de fabrication en atelier, puis la pose en une journée sur vos fondations.",
+  },
+  {
+    q: "Et si je n'ai pas encore de terrain ?",
+    a: "Notre outil terrain vérifie une adresse ou une annonce. Sinon, on vous aide à trouver une parcelle compatible.",
+  },
+  {
+    q: "Comment se passe le paiement ?",
+    a: "L'acompte de 1 500 € à la réservation s'impute sur le 1er appel. Échéancier 10 / 30 / 40 / 20 %.",
+  },
+  {
+    q: "Quelles garanties ?",
+    a: "Les garanties légales du bâtiment s'appliquent. Détails et CGV communiqués avant signature (en cours de validation juridique).",
+  },
+  {
+    q: "Et l'après-vente ?",
+    a: "Un interlocuteur dédié, et notre architecte intégrée reste votre référente après la pose.",
+  },
+] as const;
+
 export const NAV = [
   { label: "Découvrir", href: "#decouvrir" },
   { label: "Configurer", href: "#configurer" },

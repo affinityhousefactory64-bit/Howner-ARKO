@@ -99,6 +99,13 @@ export function Reservation() {
                       : "Choisissez un numéro ci-dessus"}
                     <Arrow />
                   </Button>
+
+                  {/* Réducteur de risque au point de clic */}
+                  <p className="mt-3 text-center text-xs leading-relaxed text-muted">
+                    Remboursable. Sans engagement de construction.
+                    <br className="hidden sm:block" /> Prochaine étape : 30 min
+                    avec notre architecte intégrée.
+                  </p>
                 </form>
 
                 <LegalNote />

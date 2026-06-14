@@ -1,14 +1,18 @@
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
-import { Manifesto } from "@/components/site/Manifesto";
+import { Promesse } from "@/components/site/Promise";
 import { Discover } from "@/components/site/Discover";
 import { Process } from "@/components/site/Process";
-import { Configurator } from "@/components/site/Configurator";
 import { Specs } from "@/components/site/Specs";
+import { Price } from "@/components/site/Price";
 import { Included } from "@/components/site/Included";
+import { Configurator } from "@/components/site/Configurator";
 import { LandTool } from "@/components/site/LandTool";
+import { Reassurance } from "@/components/site/Reassurance";
 import { Reservation } from "@/components/site/Reservation";
+import { Faq } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
+import { StickyCta } from "@/components/site/StickyCta";
 
 export default function Home() {
   return (
@@ -16,16 +20,20 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Manifesto />
+        <Promesse />
         <Discover />
         <Process />
-        <Configurator />
         <Specs />
+        <Price />
         <Included />
+        <Configurator />
         <LandTool />
+        <Reassurance />
         <Reservation />
+        <Faq />
       </main>
       <Footer />
+      <StickyCta />
     </>
   );
 }

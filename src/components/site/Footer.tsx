@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-col gap-10 py-20 md:py-28">
           <div className="flex items-baseline justify-between border-b border-canvas/15 pb-5">
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-canvas/55">
-              008 — {BRAND.location}
+              012 — {BRAND.location}
             </span>
             <a
               href="#reserver"

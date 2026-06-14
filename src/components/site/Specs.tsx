@@ -18,7 +18,7 @@ export function Specs() {
         <Reveal>
           <div className="rule flex items-baseline justify-between pt-5">
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              006 — Caractéristiques
+              004 — Caractéristiques
             </span>
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
               T2 · prête à vivre
