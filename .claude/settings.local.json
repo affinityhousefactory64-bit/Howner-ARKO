@@ -53,7 +53,11 @@
       "Bash(ffmpeg -loglevel error -ss 0.1 -i _media/hero/hero-A.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/turntable-poster.jpg -y)",
       "Bash(ffmpeg -loglevel error -i _media/hero/aerien.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/aerien.mp4 -y)",
       "Bash(ffmpeg -loglevel error -ss 4 -i _media/hero/aerien.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/aerien-poster.jpg -y)",
-      "Bash(printf \"\\\\n# Médias bruts \\(raws Higgsfield\\) — les versions web sont dans public/\\\\n_media/\\\\n\")"
+      "Bash(printf \"\\\\n# Médias bruts \\(raws Higgsfield\\) — les versions web sont dans public/\\\\n_media/\\\\n\")",
+      "Bash(curl -sS -X PUT -H \"Content-Type: image/jpeg\" --data-binary @_media/inputs/interieur.jpg 'https://upload.higgsfield.ai/user_3F5ZdpKd9YsSAb9PbTTybVT1Esq/3d70bada-f2c5-4fb4-b4a5-923006a41255.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYPNTVMCGYPZMTKFK%2F20260614%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20260614T084035Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=2aa76f649762d31bf0bdb8d77f916e11aecd92d23da58661be2b2f0f90e1628b' -w \"%{http_code}\\\\n\")",
+      "Bash(ffmpeg -loglevel error -i _media/hero/interieur.mp4 -vf \"scale=1600:-2\" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart public/assets/arko/video/interieur.mp4 -y)",
+      "Bash(ffmpeg -loglevel error -ss 6 -i _media/hero/interieur.mp4 -frames:v 1 -vf \"scale=1600:-2\" -q:v 4 public/assets/arko/video/interieur-poster.jpg -y)",
+      "Bash(git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m 'Palier B — intérieur dolly \\(séjour-cuisine bois, golden, layout verrouillé\\) *)"
     ]
   }
 }
