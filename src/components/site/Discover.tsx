@@ -1,138 +1,103 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { GALLERY } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 
+/* « Découvrir » — galerie plein cadre, une image par écran, ratio cinéma,
+   parallaxe lente, légende mono discrète. Pas de grille de vignettes. */
 export function Discover() {
-  const reduce = useReducedMotion();
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: wrapRef,
-    offset: ["start start", "end end"],
-  });
-  const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
-  const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
-  useEffect(() => {
-    const measure = () => {
-      const track = trackRef.current;
-      if (!track) return;
-      setDistance(Math.max(0, track.scrollWidth - window.innerWidth));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  const Header = (
-    <div className="container-page pt-20 md:pt-28">
-      <Reveal>
-        <p className="eyebrow">Découvrir</p>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h2 className="mt-4 max-w-3xl text-balance kinetic [font-size:var(--text-h1)]">
-          Pièce après pièce, on entre.
-        </h2>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <p className="mt-5 max-w-md text-muted">
-          Six regards sur l'ARKO. Faites défiler pour la traverser.
-        </p>
-      </Reveal>
-    </div>
-  );
-
-  // Repli mouvement réduit : grille verticale
-  if (reduce) {
-    return (
-      <section id="decouvrir" className="bg-canvas pb-24">
-        {Header}
-        <div className="container-page mt-12 grid gap-8 md:grid-cols-2">
-          {GALLERY.map((g) => (
-            <Card key={g.id} item={g} />
-          ))}
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section id="decouvrir" className="bg-canvas">
-      {Header}
-      {/* Spacer vertical qui pilote le défilement horizontal */}
-      <div ref={wrapRef} className="relative mt-12 h-[420vh]">
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-          <motion.div
-            ref={trackRef}
-            style={{ x }}
-            className="flex gap-6 pl-[clamp(1.25rem,4vw,4rem)] pr-[40vw] will-change-transform"
-          >
-            {GALLERY.map((g, i) => (
-              <div
-                key={g.id}
-                className="relative w-[78vw] shrink-0 sm:w-[56vw] lg:w-[40vw]"
-              >
-                <Card item={g} index={i} />
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Barre de progression */}
-          <div className="container-page mt-8">
-            <div className="h-px w-full bg-line">
-              <motion.div
-                style={{ width: progress }}
-                className="h-px bg-accent"
-              />
-            </div>
+      {/* Titre de section (un seul grand titre) */}
+      <div className="container-page py-24 md:py-36">
+        <Reveal>
+          <div className="rule flex items-baseline justify-between pt-5">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              003 — Découvrir
+            </span>
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
+              {GALLERY.length} vues
+            </span>
           </div>
-        </div>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 className="editorial mt-12 max-w-4xl text-balance text-[2.4rem] leading-[1.02] text-ink md:mt-16 md:text-[5rem]">
+            Pièce après pièce, on entre.
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
+            Six regards sur l'ARKO. Faites défiler — une vue par écran.
+          </p>
+        </Reveal>
       </div>
+
+      {/* Panneaux plein cadre */}
+      {GALLERY.map((item, i) => (
+        <GalleryPanel key={item.id} item={item} index={i + 1} total={GALLERY.length} />
+      ))}
     </section>
   );
 }
 
-function Card({
+function GalleryPanel({
   item,
   index,
+  total,
 }: {
   item: (typeof GALLERY)[number];
-  index?: number;
+  index: number;
+  total: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-7%", reduce ? "-7%" : "7%"]);
+
   return (
-    <figure className="group">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-surface">
+    <div ref={ref} className="relative h-[100svh] w-full overflow-hidden bg-ink">
+      <motion.div style={{ y }} className="absolute inset-[-7%]">
         <Image
           src={item.src}
           alt={item.title}
           fill
-          sizes="(max-width: 640px) 78vw, (max-width: 1024px) 56vw, 40vw"
-          className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
+          sizes="100vw"
+          className="object-cover"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-canvas/90 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-ink backdrop-blur">
-          {item.tag}
-        </span>
-        {index !== undefined && (
-          <span className="absolute bottom-4 right-4 font-mono text-xs text-white/80 mix-blend-difference">
-            {String(index + 1).padStart(2, "0")} / {GALLERY.length}
-          </span>
-        )}
+      </motion.div>
+
+      {/* scrim pour la légende */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+
+      {/* légende mono discrète + intro courte */}
+      <div className="absolute inset-x-0 bottom-0">
+        <div className="container-page pb-10 md:pb-14">
+          <div className="flex items-center justify-between border-t border-white/20 pt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-white/70">
+            <span>
+              {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")} — {item.tag}
+            </span>
+            <span className="hidden sm:block">ARKO · Série 01</span>
+          </div>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-20%" }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-3 max-w-2xl text-xl font-medium leading-snug tracking-tight text-white md:text-3xl"
+          >
+            {item.title}
+          </motion.p>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-white/65">
+            {item.text}
+          </p>
+        </div>
       </div>
-      <figcaption className="mt-4 max-w-md">
-        <h3 className="text-lg font-medium tracking-tight">{item.title}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.text}</p>
-      </figcaption>
-    </figure>
+    </div>
   );
 }
