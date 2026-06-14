@@ -46,7 +46,7 @@ export function Hero() {
 
       {/* Masthead + média : le wordmark "ARKO" chevauche le haut de l'image
           (effet couverture éditoriale). L'image remonte derrière le titre. */}
-      <div className="relative flex flex-1 flex-col justify-center">
+      <div className="relative flex min-h-0 flex-1 flex-col justify-center">
         <div className="container-page relative z-20">
           <h1
             aria-label="ARKO"
@@ -70,7 +70,7 @@ export function Hero() {
         <div className="relative z-0 -mt-[clamp(2.5rem,7.5vw,7.5rem)] flex justify-center">
           <motion.figure
             style={{ y: mediaY, scale: mediaScale }}
-            className="relative aspect-video w-[min(94vw,1120px)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)]"
+            className="relative aspect-video w-[min(94vw,1120px,96svh)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
