@@ -129,43 +129,58 @@ function GalleryPanel({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-7%", reduce ? "-7%" : "7%"]);
+  /* Scale-on-scroll léger (1 → 1.08) + parallax doux, cohérent sur toutes les
+     vues (photo ET vidéo). Transform GPU only ; reduced-motion → immobile.
+     Le wrapper déborde de 8 % pour qu'aucun bord n'apparaisse au parallax. */
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+
+  const media =
+    item.kind === "photo" ? (
+      <Image
+        src={item.src}
+        alt={item.title}
+        fill
+        sizes="100vw"
+        className="object-cover"
+      />
+    ) : visible ? (
+      <video
+        className="h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={item.poster}
+      >
+        <source src={item.src} type="video/mp4" />
+      </video>
+    ) : (
+      <Image
+        src={item.poster!}
+        alt={item.title}
+        fill
+        sizes="100vw"
+        className="object-cover"
+      />
+    );
 
   return (
     <div ref={ref} className="relative h-[100svh] w-full overflow-hidden bg-ink">
-      <div ref={visRef} className="absolute inset-0">
-        {item.kind === "photo" ? (
-          <motion.div style={{ y }} className="absolute inset-[-7%]">
-            <Image
-              src={item.src}
-              alt={item.title}
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        ) : visible ? (
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster={item.poster}
-          >
-            <source src={item.src} type="video/mp4" />
-          </video>
-        ) : (
-          <Image
-            src={item.poster!}
-            alt={item.title}
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        )}
-      </div>
+      {reduce ? (
+        <div ref={visRef} className="absolute inset-0">
+          {media}
+        </div>
+      ) : (
+        <motion.div
+          ref={visRef}
+          style={{ y, scale }}
+          className="absolute inset-[-8%] will-change-transform"
+        >
+          {media}
+        </motion.div>
+      )}
 
       {/* Voile dégradé pour la lisibilité, quelle que soit l'image */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent" />

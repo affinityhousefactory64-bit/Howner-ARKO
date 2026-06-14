@@ -16,7 +16,7 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
   const mediaY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.06]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08]);
 
   return (
     <section
@@ -70,7 +70,7 @@ export function Hero() {
         <div className="relative z-0 -mt-[clamp(2.5rem,7.5vw,7.5rem)] flex justify-center">
           <motion.figure
             style={{ y: mediaY, scale: mediaScale }}
-            className="relative aspect-video w-[min(94vw,1120px,96svh)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)]"
+            className="relative aspect-video w-[min(94vw,1120px,96svh)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)] will-change-transform"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
