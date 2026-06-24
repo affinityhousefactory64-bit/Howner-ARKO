@@ -25,6 +25,8 @@ export function RevealScrub() {
   useEffect(() => {
     const fine = window.matchMedia("(min-width: 769px) and (pointer: fine)").matches;
     const red = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Lecture d'une media-query au montage : setState post-montage requis.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setScrub(fine && !red);
   }, []);
 
@@ -67,6 +69,7 @@ export function RevealScrub() {
       className="relative h-[100svh] bg-ink md:h-[440vh]"
     >
       <div ref={nearRef} className="sticky top-0 h-[100svh] overflow-hidden">
+        <div className="relative h-full w-full">
         {scrub && near ? (
           <video
             ref={videoRef}
@@ -113,6 +116,7 @@ export function RevealScrub() {
               {scrub ? "Faites défiler — vous entrez dans la maison." : "ARKO — la maison qui se révèle."}
             </p>
           </div>
+        </div>
         </div>
       </div>
     </section>

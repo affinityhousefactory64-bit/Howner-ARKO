@@ -92,27 +92,29 @@ export function VideoScrub({
           "sticky top-0 h-[100svh] overflow-hidden " + (innerClassName ?? "")
         }
       >
-        {scrub && near ? (
-          <video
-            ref={videoRef}
-            className={"absolute inset-0 h-full w-full " + objectFit}
-            muted
-            playsInline
-            preload="auto"
-            poster={poster}
-          >
-            <source src={src} type="video/mp4" />
-          </video>
-        ) : (
-          <Image
-            src={poster}
-            alt={alt}
-            fill
-            sizes="100vw"
-            className={objectFit}
-          />
-        )}
-        {overlay?.(progress)}
+        <div className="relative h-full w-full">
+          {scrub && near ? (
+            <video
+              ref={videoRef}
+              className={"absolute inset-0 h-full w-full " + objectFit}
+              muted
+              playsInline
+              preload="auto"
+              poster={poster}
+            >
+              <source src={src} type="video/mp4" />
+            </video>
+          ) : (
+            <Image
+              src={poster}
+              alt={alt}
+              fill
+              sizes="100vw"
+              className={objectFit}
+            />
+          )}
+          {overlay?.(progress)}
+        </div>
       </div>
     </section>
   );

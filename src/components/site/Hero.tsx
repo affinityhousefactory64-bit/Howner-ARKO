@@ -1,22 +1,49 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useVelocity,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import { BRAND } from "@/lib/site";
 import { Button, Arrow } from "@/components/ui/Button";
 import { Gauge } from "@/components/ui/Gauge";
+import { Countdown } from "@/components/ui/Countdown";
+import { EASE_EXPO } from "@/lib/motion";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
+/* SCÈNE 2 — HERO orchestré.
+   Le volume détouré (arko-cutout.png) est le LCP (priority). Au chargement :
+   le volume monte de 24px + scale 1.04→1, « ARKO » se révèle en masque par
+   ligne et CHEVAUCHE le haut du volume (effet couverture). Au scroll :
+   parallaxe (volume plus lent que le titre) + léger skew lié à la vélocité.
+   Hand-off naturel vers <RevealScrub> (film-scrub) juste après. */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
+  const { scrollY, scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const mediaY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.06]);
+
+  // Parallaxe : le volume défile plus lentement, le titre s'échappe vers le haut.
+  const cutoutY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
+  const cutoutScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.05]);
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -48]);
+  const fade = useTransform(scrollYProgress, [0, 0.75], [1, reduce ? 1 : 0]);
+
+  // Skew léger lié à la vélocité de scroll (desktop ; nul en reduced-motion).
+  const velocity = useVelocity(scrollY);
+  const skewRaw = useTransform(
+    velocity,
+    [-2200, 0, 2200],
+    [reduce ? 0 : 2.4, 0, reduce ? 0 : -2.4],
+  );
+  const skew = useSpring(skewRaw, { stiffness: 120, damping: 20, mass: 0.4 });
 
   return (
     <section
@@ -24,19 +51,19 @@ export function Hero() {
       ref={ref}
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20 md:pt-24"
     >
-      {/* Rail haut — index de section + méta (mono) */}
+      {/* Rail haut — repère de section + lieu */}
       <div className="container-page flex items-baseline justify-between pt-4">
         <motion.span
           className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted"
-          initial={{ opacity: 0 }}
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.1 }}
         >
-          001 — Le modèle
+          <span className="text-ink">001</span> — Le modèle
         </motion.span>
         <motion.span
           className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted"
-          initial={{ opacity: 0 }}
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.15 }}
         >
@@ -44,64 +71,55 @@ export function Hero() {
         </motion.span>
       </div>
 
-      {/* Masthead + média : le wordmark "ARKO" chevauche le haut de l'image
-          (effet couverture éditoriale). L'image remonte derrière le titre. */}
-      <div className="relative flex min-h-0 flex-1 flex-col justify-center">
-        <div className="container-page relative z-20">
-          <h1
-            aria-label="ARKO"
-            className="editorial select-none text-ink"
-            style={{ fontSize: "var(--text-display)" }}
-          >
-            {Array.from(BRAND.model).map((c, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{ opacity: 0, y: "0.4em" }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.1, ease: EASE, delay: 0.2 + i * 0.07 }}
-              >
-                {c}
-              </motion.span>
-            ))}
-          </h1>
-        </div>
-
-        <div className="relative z-0 -mt-[clamp(2.5rem,7.5vw,7.5rem)] flex justify-center">
-          <motion.figure
-            style={{ y: mediaY, scale: mediaScale }}
-            className="relative aspect-video w-[min(94vw,1120px,96svh)] overflow-hidden rounded-xl bg-surface shadow-[0_50px_80px_rgba(26,23,20,0.16)]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
-          >
-            <video
-              className="h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster="/assets/arko/video/turntable-poster.jpg"
+      {/* Masthead + volume : « ARKO » chevauche le haut du volume détouré */}
+      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center">
+        <motion.h1
+          aria-label={BRAND.model}
+          style={{ y: titleY }}
+          className="editorial relative z-20 select-none text-center text-ink"
+        >
+          <span className="block overflow-hidden pb-[0.12em]">
+            <motion.span
+              className="inline-block"
+              style={{ fontSize: "var(--text-display)" }}
+              initial={reduce ? false : { y: "112%" }}
+              animate={{ y: "0%" }}
+              transition={{ duration: 1.1, ease: EASE_EXPO, delay: 0.2 }}
             >
-              <source src="/assets/arko/video/turntable.mp4" type="video/mp4" />
-            </video>
-            {/* Voile clair en haut : garde "ARKO" (encre) lisible là où il
-                mord sur l'image, et fait « émerger » l'image du canvas. */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-canvas via-canvas/60 to-transparent" />
-            <figcaption className="pointer-events-none absolute bottom-3 left-4 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/80">
-              Vue 360° — modèle Série 01
-            </figcaption>
-          </motion.figure>
-        </div>
+              {BRAND.model}
+            </motion.span>
+          </span>
+        </motion.h1>
+
+        <motion.figure
+          style={{ y: cutoutY, scale: cutoutScale, skewY: skew }}
+          className="relative z-10 -mt-[clamp(2.5rem,8vw,8.5rem)] flex w-full flex-col items-center"
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.3, ease: EASE_EXPO, delay: 0.35 }}
+        >
+          <Image
+            src="/assets/arko/exterior/arko-cutout-trim.png"
+            alt="ARKO — volume bas, bardage vertical anthracite, baie en tableau profond"
+            width={863}
+            height={369}
+            priority
+            sizes="(max-width: 768px) 92vw, 820px"
+            className="h-auto w-[min(92vw,820px)] object-contain drop-shadow-[0_40px_60px_rgba(26,25,21,0.18)]"
+          />
+          <figcaption className="mt-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
+            Render d’intention — visuel non contractuel
+          </figcaption>
+        </motion.figure>
       </div>
 
-      {/* Rail bas — baseline + CTA + jauge */}
+      {/* Rail bas — baseline + CTA + compte à rebours + jauge */}
       <motion.div
         className="container-page pb-8"
-        initial={{ opacity: 0, y: 20 }}
+        style={{ opacity: fade }}
+        initial={reduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, ease: EASE, delay: 0.6 }}
+        transition={{ duration: 1.1, ease: EASE_EXPO, delay: 0.6 }}
       >
         <div className="rule grid grid-cols-1 gap-8 pt-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
@@ -114,6 +132,10 @@ export function Hero() {
           </div>
 
           <div className="flex flex-col gap-5 md:col-span-5 md:items-end">
+            <Countdown
+              deadline={BRAND.serie01Deadline}
+              className="md:justify-end"
+            />
             <div className="flex flex-wrap items-center gap-3 md:justify-end">
               <Button href="#reserver" variant="accent">
                 Réserver — {BRAND.deposit.toLocaleString("fr-FR")} €
