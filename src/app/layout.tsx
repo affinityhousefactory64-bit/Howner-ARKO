@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, Space_Mono } from "next/font/google";
+import { Fraunces, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 
-// Display « suisse » (titres magistraux) — pairing B (ui-ux-pro-max)
-const display = Space_Grotesk({
+// Display éditorial serif caractériel (avec retenue) — Fraunces variable (opsz)
+const display = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  axes: ["opsz"],
   display: "swap",
 });
 // Texte courant net
@@ -28,12 +28,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://howner.fr"),
   title: "HOWNER · ARKO — Une maison. Réduite. Pas diminuée.",
   description:
-    "ARKO : une maison compacte d'architecte de 40 m², livrée prête à vivre. Série 01 — 12 exemplaires numérotés. Découvrir, configurer, réserver.",
-  keywords: ["ARKO", "HOWNER", "maison compacte", "maison d'architecte", "40 m²"],
+    "ARKO : deux maisons d'architecte — Arko One 20 m² et Arko Max 40 m², livrées prêtes à vivre. Série 01 numérotée. Découvrir, configurer, réserver.",
+  keywords: ["ARKO", "HOWNER", "maison compacte", "maison d'architecte", "20 m²", "40 m²"],
   openGraph: {
     title: "HOWNER · ARKO — Une maison. Réduite. Pas diminuée.",
     description:
-      "Une maison compacte d'architecte de 40 m², livrée prête à vivre. Série 01 — 12 exemplaires numérotés.",
+      "Deux maisons d'architecte — Arko One 20 m² et Arko Max 40 m², livrées prêtes à vivre. Série 01 numérotée.",
     type: "website",
     locale: "fr_FR",
     siteName: "HOWNER",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1ea",
+  themeColor: "#e7e3da",
   width: "device-width",
   initialScale: 1,
 };

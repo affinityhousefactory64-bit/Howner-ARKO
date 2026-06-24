@@ -13,17 +13,57 @@ const DEPOSIT_EUR = Number(
 
 export const BRAND = {
   maker: "HOWNER",
-  model: "ARKO",
+  model: "ARKO", // la ligne (wordmark hero) — deux modèles ci-dessous
   baseline: "Une maison. Réduite. Pas diminuée.",
-  subline: "40 m² d'architecte, livrés prêts à vivre. Série 01 — 12 exemplaires.",
+  subline:
+    "Deux maisons d'architecte — 20 ou 40 m², livrées prêtes à vivre. Série 01, numérotée.",
   series: "Série 01",
   total: 12,
   reserved: 4, // jauge live (placeholder Phase 1, Supabase Realtime en Phase 4)
   deposit: DEPOSIT_EUR,
-  area: "40 m²",
+  area: "40 m²", // fallback ligne (= Arko Max) ; le sélectionné prime via MODELS
   footprint: "4 × 11 m",
   location: "Pays Basque",
 } as const;
+
+/* ============================================================
+   MODÈLES — source de vérité unique de la gamme.
+   ⚠️ Aucun visuel propre à Arko One : on réutilise les renders
+   existants en PLACEHOLDER (« Renders d'intention »), à refaire.
+   On n'invente AUCUNE cote pour One (footprint = null tant que
+   les plans réels ne sont pas validés).
+   ============================================================ */
+export const MODELS = [
+  {
+    id: "one",
+    name: "Arko One",
+    area: "20 m²",
+    config: "T1",
+    rooms: "Studio-cuisine, salle d'eau",
+    units: 12,
+    price: Number(process.env.NEXT_PUBLIC_ARKO_ONE_EUR ?? 59900),
+    footprint: null,
+    hero: "/assets/arko/exterior/arko-corner.jpg",
+    baseline: "L'essentiel, juste.",
+  },
+  {
+    id: "max",
+    name: "Arko Max",
+    area: "40 m²",
+    config: "T2",
+    rooms: "Séjour-cuisine, 1 chambre, salle de bain",
+    units: 5,
+    price: Number(process.env.NEXT_PUBLIC_ARKO_BASE_EUR ?? 89900),
+    footprint: "4 × 11 m",
+    hero: "/assets/arko/exterior/arko-rear.jpg",
+    baseline: "L'espace, en plus.",
+  },
+] as const;
+
+export type ModelId = (typeof MODELS)[number]["id"];
+export const DEFAULT_MODEL: ModelId = "max";
+export const getModel = (id: ModelId) =>
+  MODELS.find((m) => m.id === id) ?? MODELS[1];
 
 export const MANIFESTO =
   "On a retiré les mètres carrés superflus. Pas la lumière, pas la hauteur, pas le soin. Arko est pensée par notre architecte intégrée comme une maison entière — simplement plus juste.";
@@ -91,7 +131,7 @@ export const FAQ = [
   },
   {
     q: "Quelles garanties ?",
-    a: "Les garanties légales du bâtiment s'appliquent. Détails et CGV communiqués avant signature (en cours de validation juridique).",
+    a: "Les garanties légales du bâtiment s'appliquent. CGV et garanties remises avant signature.",
   },
   {
     q: "Et l'après-vente ?",

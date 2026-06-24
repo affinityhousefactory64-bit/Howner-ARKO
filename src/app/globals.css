@@ -6,19 +6,19 @@
    ============================================================ */
 
 @theme {
-  /* Palette éditoriale chaude — « Argile & Encre » */
-  --color-canvas: #f4f1ea; /* off-white chaud, base */
+  /* Palette éditoriale « Argile & Encre » — pierre, encre, braise */
+  --color-canvas: #e7e3da; /* pierre chaude, base (fait ressortir l'archi sombre) */
   --color-surface: #ffffff; /* blocs / images */
-  --color-paper: #fbfaf6; /* surface alternative douce */
-  --color-ink: #1a1714; /* encre chaude, quasi-noir */
-  --color-muted: #6e695e; /* gris chaud (assombri pour contraste AA ≥4.5:1) */
-  --color-line: #e4ddd0; /* filet fin chaud */
-  --color-accent: #1f5a3c; /* vert profond, réservé aux CTA */
-  --color-accent-ink: #174630; /* hover */
+  --color-paper: #f1ede4; /* surface alternative douce, accordée à la pierre */
+  --color-ink: #1a1915; /* encre quasi-noire */
+  --color-muted: #5a554b; /* graphite chaud (AA ≥4.5:1 sur pierre) */
+  --color-line: #d8d1c2; /* filet fin chaud, sur pierre */
+  --color-accent: #9a3b2e; /* braise — étincelle unique (CTA, point « ouvert ») */
+  --color-accent-ink: #7d2e23; /* braise foncée — hover */
   --color-blue: #1659f0;
 
   /* Typographies — display suisse + texte net + mono */
-  --font-display: var(--font-display), system-ui, "Helvetica Neue", sans-serif;
+  --font-display: var(--font-display), "Georgia", "Times New Roman", serif;
   --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 
@@ -141,12 +141,13 @@ html {
   line-height: 0.92;
 }
 
-/* Display « suisse » (grotesque magistral) */
+/* Display éditorial serif (Fraunces) — caractériel, avec retenue */
 .editorial {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 460;
+  letter-spacing: -0.012em;
   line-height: 1.0;
+  font-optical-sizing: auto;
 }
 /* Filet de section + numérotation */
 .rule {
