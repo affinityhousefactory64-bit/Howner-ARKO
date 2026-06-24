@@ -2,7 +2,8 @@ import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { Promesse } from "@/components/site/Promise";
 import { RevealScrub } from "@/components/site/RevealScrub";
-import { Discover } from "@/components/site/Discover";
+import { Views } from "@/components/site/Views";
+import { Visit } from "@/components/site/Visit";
 import { Process } from "@/components/site/Process";
 import { Specs } from "@/components/site/Specs";
 import { Price } from "@/components/site/Price";
@@ -23,9 +24,10 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Promesse />
         <RevealScrub />
-        <Discover />
+        <Promesse />
+        <Views />
+        <Visit />
         <Process />
         <Specs />
         <Price />
