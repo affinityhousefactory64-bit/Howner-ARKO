@@ -15,7 +15,7 @@ export function AvantPremiere() {
         <Reveal>
           <div className="rule flex items-baseline justify-between pt-5">
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              009 — Avant-première
+              011 — Avant-première
             </span>
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
               Le film · 40 s

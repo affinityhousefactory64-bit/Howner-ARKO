@@ -1,40 +1,40 @@
 "use client";
 
-import { PRICING } from "@/lib/site";
+import { getModel } from "@/lib/site";
+import { useConfig } from "./config-store";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionTag } from "@/components/ui/SectionTag";
 import { Button, Arrow } from "@/components/ui/Button";
 
+/* SCÈNE — LE PRIX (réactif au modèle sélectionné). */
 export function Price() {
-  const base = PRICING.base.toLocaleString("fr-FR");
+  const { model, basePrice } = useConfig();
+  const m = getModel(model);
+  const areaNum = parseInt(m.area, 10) || 0;
+  const perM2 = areaNum ? Math.round(basePrice / areaNum) : 0;
+
   return (
     <section id="prix" className="bg-canvas py-24 md:py-36">
       <div className="container-page">
         <Reveal>
-          <div className="rule flex items-baseline justify-between pt-5">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              005 — Le prix
-            </span>
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              TTC · clé en main
-            </span>
-          </div>
+          <SectionTag n="007" label="Le prix" meta={`${m.name} · clé en main`} />
         </Reveal>
 
         <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-16">
           <Reveal>
-            <p className="font-mono text-sm text-muted">À partir de</p>
+            <p className="font-mono text-sm text-muted">{m.name} — à partir de</p>
             <p className="editorial mt-2 text-[3.4rem] leading-[0.95] text-ink md:text-[6rem]">
-              {base} €
+              {basePrice.toLocaleString("fr-FR")} €
             </p>
             <p className="mt-4 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-muted">
-              TTC, clé en main · ~{PRICING.perM2.toLocaleString("fr-FR")} €/m²
+              TTC, clé en main · {m.area} · ~{perM2.toLocaleString("fr-FR")} €/m²
             </p>
           </Reveal>
 
           <Reveal delay={0.05}>
             <p className="max-w-md text-[1.05rem] leading-relaxed text-ink">
               Tout est compris : la maison finie, prête à vivre. La livraison
-              s'estime selon votre terrain, les frais de terrain restent à part.
+              s’estime selon votre terrain, les frais de terrain restent à part.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="#configurer" variant="accent">

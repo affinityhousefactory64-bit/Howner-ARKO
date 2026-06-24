@@ -1,9 +1,11 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState } from "react";
-import { PRICING } from "@/lib/site";
+import { PRICING, DEFAULT_MODEL, getModel, type ModelId } from "@/lib/site";
 
 type Ctx = {
+  model: ModelId;
+  setModel: (v: ModelId) => void;
   cladding: string;
   setCladding: (v: string) => void;
   facade: string;
@@ -23,6 +25,7 @@ type Ctx = {
   // calculs
   optionsTotal: number;
   houseTotal: number;
+  basePrice: number;
   delivery: number | null;
   grandTotal: number;
 };
@@ -30,6 +33,7 @@ type Ctx = {
 const ConfigContext = createContext<Ctx | null>(null);
 
 export function ConfigProvider({ children }: { children: React.ReactNode }) {
+  const [model, setModel] = useState<ModelId>(DEFAULT_MODEL);
   const [cladding, setCladding] = useState("anthracite");
   const [facade, setFacade] = useState("fonce");
   const [bar, setBar] = useState("avec");
@@ -45,25 +49,27 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     );
 
   const value = useMemo<Ctx>(() => {
+    const basePrice = getModel(model).price;
     const optionsTotal =
       terrasseM2 * PRICING.terrassePerM2 +
       PRICING.options
         .filter((o) => options.includes(o.id))
         .reduce((s, o) => s + o.price, 0);
-    const houseTotal = PRICING.base + optionsTotal;
+    const houseTotal = basePrice + optionsTotal;
     const delivery =
       distanceKm != null && distanceKm >= 0
         ? Math.round(PRICING.delivery.grutage + distanceKm * PRICING.delivery.perKm)
         : null;
     const grandTotal = houseTotal + (delivery ?? 0);
     return {
+      model, setModel,
       cladding, setCladding, facade, setFacade, bar, setBar,
       bedroom, setBedroom, interior, setInterior,
       terrasseM2, setTerrasseM2, options, toggleOption,
       distanceKm, setDistanceKm,
-      optionsTotal, houseTotal, delivery, grandTotal,
+      optionsTotal, houseTotal, basePrice, delivery, grandTotal,
     };
-  }, [cladding, facade, bar, bedroom, interior, terrasseM2, options, distanceKm]);
+  }, [model, cladding, facade, bar, bedroom, interior, terrasseM2, options, distanceKm]);
 
   return <ConfigContext.Provider value={value}>{children}</ConfigContext.Provider>;
 }

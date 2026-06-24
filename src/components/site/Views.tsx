@@ -48,7 +48,7 @@ export function Views() {
     <section id="vues" className="bg-canvas">
       <div className="container-page py-24 md:py-36">
         <Reveal>
-          <SectionTag n="004" label="Les vues" meta={`${VIEWS.length} angles`} />
+          <SectionTag n="002" label="Les vues" meta={`${VIEWS.length} angles`} />
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="editorial mt-12 max-w-4xl text-balance text-[2.4rem] leading-[1.02] text-ink md:mt-16 md:text-[4.8rem]">

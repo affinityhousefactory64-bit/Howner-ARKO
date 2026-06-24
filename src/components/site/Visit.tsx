@@ -56,7 +56,7 @@ export function Visit() {
     <section id="visite" className="bg-canvas">
       <div className="container-page py-24 md:py-36">
         <Reveal>
-          <SectionTag n="005" label="Visitez la maison" meta={`${ROOMS.length} pièces`} />
+          <SectionTag n="003" label="Visitez la maison" meta={`${ROOMS.length} pièces`} />
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="editorial mt-12 max-w-4xl text-balance text-[2.4rem] leading-[1.02] text-ink md:mt-16 md:text-[4.8rem]">

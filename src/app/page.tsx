@@ -4,6 +4,7 @@ import { Promesse } from "@/components/site/Promise";
 import { RevealScrub } from "@/components/site/RevealScrub";
 import { Views } from "@/components/site/Views";
 import { Visit } from "@/components/site/Visit";
+import { Models } from "@/components/site/Models";
 import { Process } from "@/components/site/Process";
 import { Specs } from "@/components/site/Specs";
 import { Price } from "@/components/site/Price";
@@ -28,6 +29,7 @@ export default function Home() {
         <Promesse />
         <Views />
         <Visit />
+        <Models />
         <Process />
         <Specs />
         <Price />
