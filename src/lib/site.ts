@@ -43,6 +43,7 @@ export const MODELS = [
     config: "T1",
     rooms: "Studio-cuisine, salle d'eau",
     units: 12,
+    reserved: 4, // placeholder Phase 1 ; Supabase Realtime en Phase 4 back
     price: Number(process.env.NEXT_PUBLIC_ARKO_ONE_EUR ?? 59900),
     footprint: null,
     plan: null,
@@ -56,6 +57,7 @@ export const MODELS = [
     config: "T2",
     rooms: "Séjour-cuisine, 1 chambre, salle de bain",
     units: 5,
+    reserved: 2, // placeholder Phase 1
     price: Number(process.env.NEXT_PUBLIC_ARKO_BASE_EUR ?? 89900),
     footprint: "4 × 11 m",
     plan: "/assets/arko/plans/plan.jpg",

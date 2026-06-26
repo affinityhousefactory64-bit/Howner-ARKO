@@ -2,21 +2,37 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BRAND, CONFIG, PRICING } from "@/lib/site";
+import { BRAND, CONFIG, PRICING, MODELS, getModel } from "@/lib/site";
 import { Gauge } from "@/components/ui/Gauge";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionTag } from "@/components/ui/SectionTag";
 import { Button, Arrow } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { useConfig, eur } from "./config-store";
 
+/* SCÈNE — RÉSERVER (tunnel type Tesla).
+   Exemplaire NUMÉROTÉ par modèle (12 One / 5 Max), acompte remboursable
+   imputé sur le 1er appel, échéancier 10/30/40/20, étape suivante = visio.
+   AUCUN paiement réel ni donnée bancaire ici. */
+const SCHEDULE = [10, 30, 40, 20];
+
 export function Reservation() {
-  const { reserved, total, deposit } = BRAND;
-  const soldOut = reserved >= total;
+  const { model, setModel } = useConfig();
+  const m = getModel(model);
+  const units = m.units;
+  const reserved = m.reserved;
+  const soldOut = reserved >= units;
+  const deposit = BRAND.deposit;
+
   const [slot, setSlot] = useState<number | null>(null);
   const [sent, setSent] = useState(false);
 
+  // Numéro valide pour le modèle courant (sinon on invite à choisir).
+  const validSlot = slot && slot > reserved && slot <= units ? slot : null;
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validSlot) return;
     setSent(true); // Phase 1 : aucune transaction réelle, aucun backend.
   };
 
@@ -24,101 +40,154 @@ export function Reservation() {
     <section id="reserver" className="bg-surface py-20 md:py-28">
       <div className="container-page">
         <Reveal>
-          <div className="rule flex items-baseline justify-between pt-5">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              014 — Réserver
-            </span>
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              Série 01
-            </span>
-          </div>
+          <SectionTag n="014" label="Réserver" meta="Série 01" />
         </Reveal>
+
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          {/* Gauche : promesse + jauge */}
+          {/* Gauche : promesse + jauge + échéancier + récap */}
           <div>
             <Reveal delay={0.05}>
               <h2 className="text-balance kinetic [font-size:var(--text-h1)]">
                 {soldOut
-                  ? "Série 01 complète."
+                  ? `${m.name} — complet.`
                   : "Réservez votre exemplaire numéroté."}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-md text-muted">
-                Douze Arko sur ce cycle. Ni un de plus.
+                {units} {m.name} sur ce cycle. Ni un de plus. Acompte{" "}
+                {deposit.toLocaleString("fr-FR")} € remboursable, imputé sur le
+                1er appel.
               </p>
             </Reveal>
 
             <div className="mt-10">
-              <Gauge reserved={reserved} total={total} />
+              <Gauge reserved={reserved} total={units} />
+            </div>
+
+            {/* Échéancier 10/30/40/20 */}
+            <div className="mt-8">
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted">
+                Échéancier
+              </p>
+              <div className="mt-3 flex h-1.5 w-full overflow-hidden rounded-full">
+                {SCHEDULE.map((p, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      width: `${p}%`,
+                      background: "var(--color-accent)",
+                      opacity: 0.45 + i * 0.18,
+                    }}
+                  />
+                ))}
+              </div>
+              <p className="mt-2 font-mono text-[0.7rem] text-muted">
+                {SCHEDULE.join(" / ")} % — détail communiqué avant signature.
+              </p>
             </div>
 
             <ConfigRecap />
           </div>
 
-          {/* Droite : sélecteur + formulaire */}
+          {/* Droite : modèle + numéro + formulaire */}
           <div className="rounded-2xl border border-line bg-canvas p-6 md:p-8">
-            {soldOut ? (
-              <Waitlist />
-            ) : sent ? (
-              <Confirmation slot={slot} />
+            {sent ? (
+              <Confirmation slot={validSlot} />
             ) : (
               <>
-                <p className="eyebrow mb-4">Numéro disponible</p>
-                <div className="grid grid-cols-6 gap-2">
-                  {Array.from({ length: total }).map((_, i) => {
-                    const n = i + 1;
-                    const taken = i < reserved;
-                    const active = slot === n;
-                    return (
-                      <button
-                        key={n}
-                        disabled={taken}
-                        onClick={() => setSlot(n)}
-                        className={cn(
-                          "aspect-square rounded-lg border font-mono text-sm tabular-nums transition-all",
-                          taken &&
-                            "cursor-not-allowed border-line bg-ink/[0.04] text-muted/40 line-through",
-                          !taken &&
-                            !active &&
-                            "border-line text-ink hover:border-accent hover:text-accent",
-                          active && "border-accent bg-accent text-white",
-                        )}
-                      >
-                        {String(n).padStart(2, "0")}
-                      </button>
-                    );
-                  })}
+                {/* Choix du modèle */}
+                <p className="eyebrow mb-3">Votre modèle</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {MODELS.map((mm) => (
+                    <button
+                      key={mm.id}
+                      onClick={() => {
+                        setModel(mm.id);
+                        setSlot(null);
+                      }}
+                      aria-pressed={model === mm.id}
+                      className={cn(
+                        "rounded-xl border px-4 py-3 text-left transition-colors",
+                        model === mm.id
+                          ? "border-accent bg-accent/5"
+                          : "border-line hover:border-ink/30",
+                      )}
+                    >
+                      <span className="block text-sm font-medium text-ink">
+                        {mm.name}
+                      </span>
+                      <span className="font-mono text-[0.7rem] text-muted">
+                        {mm.area} · dès {mm.price.toLocaleString("fr-FR")} €
+                      </span>
+                    </button>
+                  ))}
                 </div>
 
-                <form onSubmit={submit} className="mt-7 space-y-3">
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <Field name="prenom" placeholder="Prénom" />
-                    <Field name="nom" placeholder="Nom" />
+                {soldOut ? (
+                  <div className="mt-7">
+                    <Waitlist model={m.name} units={units} />
                   </div>
-                  <Field name="email" type="email" placeholder="Email" required />
-                  <Field name="tel" type="tel" placeholder="Téléphone" />
+                ) : (
+                  <>
+                    <p className="eyebrow mb-3 mt-7">
+                      Numéro disponible — {m.name}
+                    </p>
+                    <div className="grid grid-cols-6 gap-2">
+                      {Array.from({ length: units }).map((_, i) => {
+                        const n = i + 1;
+                        const taken = i < reserved;
+                        const active = validSlot === n;
+                        return (
+                          <button
+                            key={n}
+                            disabled={taken}
+                            onClick={() => setSlot(n)}
+                            className={cn(
+                              "aspect-square rounded-lg border font-mono text-sm tabular-nums transition-all",
+                              taken &&
+                                "cursor-not-allowed border-line bg-ink/[0.04] text-muted/40 line-through",
+                              !taken &&
+                                !active &&
+                                "border-line text-ink hover:border-accent hover:text-accent",
+                              active && "border-accent bg-accent text-white",
+                            )}
+                          >
+                            {String(n).padStart(2, "0")}
+                          </button>
+                        );
+                      })}
+                    </div>
 
-                  <Button
-                    variant="accent"
-                    magnetic={false}
-                    className="mt-2 w-full justify-center disabled:opacity-40"
-                  >
-                    {slot
-                      ? `Réserver le n°${String(slot).padStart(2, "0")} et payer ${deposit.toLocaleString("fr-FR")} €`
-                      : "Choisissez un numéro ci-dessus"}
-                    <Arrow />
-                  </Button>
+                    <form onSubmit={submit} className="mt-7 space-y-3">
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <Field name="prenom" placeholder="Prénom" />
+                        <Field name="nom" placeholder="Nom" />
+                      </div>
+                      <Field name="email" type="email" placeholder="Email" required />
+                      <Field name="tel" type="tel" placeholder="Téléphone" />
 
-                  {/* Réducteur de risque au point de clic */}
-                  <p className="mt-3 text-center text-xs leading-relaxed text-muted">
-                    Remboursable. Sans engagement de construction.
-                    <br className="hidden sm:block" /> Prochaine étape : 30 min
-                    avec notre architecte intégrée.
-                  </p>
-                </form>
+                      <Button
+                        variant="accent"
+                        magnetic={false}
+                        className="mt-2 w-full justify-center disabled:opacity-40"
+                      >
+                        {validSlot
+                          ? `Réserver le n°${String(validSlot).padStart(2, "0")} — ${deposit.toLocaleString("fr-FR")} € remboursables`
+                          : "Choisissez un numéro ci-dessus"}
+                        <Arrow />
+                      </Button>
 
-                <LegalNote />
+                      <p className="mt-3 text-center text-xs leading-relaxed text-muted">
+                        Remboursable. Sans engagement de construction.
+                        <br className="hidden sm:block" /> Prochaine étape : visio
+                        30 min avec notre architecte intégrée.
+                      </p>
+                    </form>
+
+                    <LegalNote />
+                  </>
+                )}
               </>
             )}
           </div>
@@ -130,6 +199,7 @@ export function Reservation() {
 
 function ConfigRecap() {
   const c = useConfig();
+  const m = getModel(c.model);
   const claddingLabel =
     CONFIG.cladding.find((x) => x.id === c.cladding)?.label ?? "";
   const packs = PRICING.options
@@ -154,7 +224,7 @@ function ConfigRecap() {
         </a>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-ink">
-        ARKO {BRAND.area} · bardage {claddingLabel.toLowerCase()}
+        {m.name} {m.area} · bardage {claddingLabel.toLowerCase()}
         {extras.length ? ` · ${extras.join(" · ")}` : ""}
       </p>
       <div className="mt-4 space-y-1.5 border-t border-line pt-3 font-mono text-sm">
@@ -204,20 +274,16 @@ function Field({
 function LegalNote() {
   return (
     <p className="mt-4 text-[0.68rem] leading-relaxed text-muted">
-      {/* TODO LÉGAL — à valider par l'avocat : nature de la somme
-          (arrhes/acompte), conditions de rétractation et remboursement. */}
       Acompte de réservation de {BRAND.deposit.toLocaleString("fr-FR")} € —
-      remboursable. Conditions précisées dans les{" "}
-      <a href="#" className="underline underline-offset-2 hover:text-ink">
-        CGV
-      </a>{" "}
-      (en cours de validation juridique).
+      remboursable, imputé sur le 1er appel. CGV et garanties remises avant
+      signature.
     </p>
   );
 }
 
 function Confirmation({ slot }: { slot: number | null }) {
-  const { houseTotal, delivery } = useConfig();
+  const c = useConfig();
+  const m = getModel(c.model);
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -234,27 +300,27 @@ function Confirmation({ slot }: { slot: number | null }) {
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         {slot
-          ? `Le n°${String(slot).padStart(2, "0")} vous est pré-attribué. `
+          ? `Le n°${String(slot).padStart(2, "0")} de votre ${m.name} vous est pré-attribué. `
           : ""}
-        Configuration : ARKO {BRAND.area} — votre Arko {eur(houseTotal)} TTC
-        {delivery != null ? ` + livraison ${eur(delivery)}` : ""}. En version
-        finale, le paiement sécurisé de l'acompte confirmera votre réservation.
-        On vous recontacte sous 24 h.
+        Configuration : {m.name} {m.area} — votre Arko {eur(c.houseTotal)} TTC
+        {c.delivery != null ? ` + livraison ${eur(c.delivery)}` : ""}. Prochaine
+        étape : 30 min en visio avec notre architecte intégrée pour valider votre
+        projet.
       </p>
       <p className="mt-4 font-mono text-[0.68rem] text-muted">
-        Aperçu — aucun paiement n'est encore activé.
+        Aperçu — aucun paiement n’est encore activé.
       </p>
     </motion.div>
   );
 }
 
-function Waitlist() {
+function Waitlist({ model, units }: { model: string; units: number }) {
   const [sent, setSent] = useState(false);
   return (
     <div>
       <p className="eyebrow mb-3">Liste prioritaire</p>
       <h3 className="text-xl font-medium tracking-tight">
-        Les 12 sont pris ? Rejoignez la liste prioritaire.
+        Les {units} {model} sont pris ? Rejoignez la liste prioritaire.
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         Laissez votre email : vous serez prévenu·e en priorité pour la suite.
@@ -267,7 +333,7 @@ function Waitlist() {
             animate={{ opacity: 1 }}
             className="mt-5 text-sm text-accent"
           >
-            C'est noté — merci. On revient vers vous.
+            C’est noté — merci. On revient vers vous.
           </motion.p>
         ) : (
           <form
@@ -280,7 +346,7 @@ function Waitlist() {
           >
             <Field name="email" type="email" placeholder="Email" required />
             <Button variant="accent" magnetic={false} className="shrink-0 justify-center">
-              M'inscrire
+              M’inscrire
             </Button>
           </form>
         )}
