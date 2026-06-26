@@ -24,6 +24,7 @@ export function Gauge({
 
   useEffect(() => {
     if (!inView || reduce) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCount(reserved);
       return;
     }

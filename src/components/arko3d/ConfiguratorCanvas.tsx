@@ -23,6 +23,7 @@ export default function ConfiguratorCanvas({
   const { ref, visible } = useVisible<HTMLDivElement>();
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 

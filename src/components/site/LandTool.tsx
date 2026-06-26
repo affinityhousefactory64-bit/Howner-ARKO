@@ -372,7 +372,7 @@ function SearchBranch() {
     <div>
       <p className="text-sm leading-relaxed text-canvas/70">
         Dites-nous où vous cherchez et votre budget : on vous prépare une
-        sélection de parcelles compatibles avec l'ARKO.
+        sélection de parcelles compatibles avec l’ARKO.
       </p>
       {sent ? (
         <motion.p
@@ -380,7 +380,7 @@ function SearchBranch() {
           animate={{ opacity: 1 }}
           className="mt-5 text-sm text-accent"
         >
-          C'est noté — on revient vers vous avec une sélection. (Recherche
+          C’est noté — on revient vers vous avec une sélection. (Recherche
           automatisée activée avec le connecteur.)
         </motion.p>
       ) : (
