@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { BRAND } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Arrow } from "@/components/ui/Button";
+import { EASE_EXPO } from "@/lib/motion";
 
 export function AvantPremiere() {
   const [playing, setPlaying] = useState(false);
+  const reduce = useReducedMotion();
 
   return (
     <section id="avant-premiere" className="bg-canvas py-24 md:py-36">
@@ -33,8 +36,15 @@ export function AvantPremiere() {
           </p>
         </Reveal>
 
-        {/* Lecteur — poster, lecture au clic (avec son) */}
-        <Reveal delay={0.1}>
+        {/* Lecteur — ouverture « théâtre » (clip-path), lecture au clic (avec son) */}
+        <motion.div
+          initial={
+            reduce ? false : { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 }
+          }
+          whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+          viewport={{ once: true, margin: "-15%" }}
+          transition={{ duration: 1.1, ease: EASE_EXPO }}
+        >
           <div className="mt-12 overflow-hidden rounded-2xl border border-line bg-ink md:mt-16">
             <div className="relative aspect-video w-full">
               {playing ? (
@@ -73,7 +83,7 @@ export function AvantPremiere() {
               )}
             </div>
           </div>
-        </Reveal>
+        </motion.div>
 
         <Reveal delay={0.15}>
           <div className="mt-8 flex items-center gap-4">
@@ -82,7 +92,7 @@ export function AvantPremiere() {
               <Arrow />
             </Button>
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted">
-              Série 01 · 12 exemplaires
+              Série 01 · 12 Arko One + 5 Arko Max
             </span>
           </div>
         </Reveal>

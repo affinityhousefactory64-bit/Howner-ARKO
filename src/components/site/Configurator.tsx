@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CONFIG, BRAND, PRICING } from "@/lib/site";
+import { CONFIG, PRICING, getModel } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Arrow } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -13,6 +13,7 @@ type View = "exterieur" | "cuisine" | "chambre" | "interieur";
 
 export function Configurator() {
   const c = useConfig();
+  const m = getModel(c.model);
   const [view, setView] = useState<View>("exterieur");
 
   const claddingObj = CONFIG.cladding.find((x) => x.id === c.cladding)!;
@@ -76,7 +77,7 @@ export function Configurator() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
-            Vous choisissez l'essentiel, le total se calcule en direct.
+            Vous choisissez l’essentiel, le total se calcule en direct.
           </p>
         </Reveal>
 
@@ -232,7 +233,7 @@ export function Configurator() {
               <div className="flex flex-wrap gap-2.5">
                 <Locked label="Baies toute hauteur" />
                 <Locked label="Angle vitré en retrait" />
-                <Locked label={`Volume ${BRAND.footprint}`} />
+                <Locked label={`${m.name} · ${m.footprint ?? m.area}`} />
               </div>
             </Group>
 
@@ -246,6 +247,7 @@ export function Configurator() {
 
 function Devis() {
   const c = useConfig();
+  const m = getModel(c.model);
   const selectedPacks = PRICING.options.filter((o) => c.options.includes(o.id));
 
   return (
@@ -256,7 +258,7 @@ function Devis() {
 
       {/* Couche 1 — la maison */}
       <div className="mt-4 space-y-2 text-sm">
-        <Line k={`ARKO ${BRAND.area} — clé en main`} v={eur(PRICING.base)} />
+        <Line k={`${m.name} ${m.area} — clé en main`} v={eur(c.basePrice)} />
         {c.terrasseM2 > 0 && (
           <Line
             k={`Terrasse bois — ${c.terrasseM2} m²`}
@@ -300,7 +302,7 @@ function Devis() {
           <span className="font-mono text-xs text-muted">km</span>
         </div>
         <p className="mt-1.5 font-mono text-[0.65rem] text-muted">
-          Auto-calculée depuis votre adresse via l'outil terrain.
+          Auto-calculée depuis votre adresse via l’outil terrain.
         </p>
       </div>
 
@@ -375,8 +377,9 @@ function Swatch({ active, hex, label, onClick }: { active: boolean; hex: string;
   return (
     <button
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "group flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-sm transition-all",
+        "group relative flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-sm transition-all",
         active ? "border-accent bg-accent/5 text-ink" : "border-line text-muted hover:border-ink/30 hover:text-ink",
       )}
     >
@@ -385,6 +388,13 @@ function Swatch({ active, hex, label, onClick }: { active: boolean; hex: string;
         style={{ backgroundColor: hex }}
       />
       {label}
+      {active && (
+        <motion.span
+          layoutId="teinte-pick"
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-x-3 -bottom-px h-[2px] rounded-full bg-accent"
+        />
+      )}
     </button>
   );
 }

@@ -49,7 +49,7 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20 md:pt-24"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-28 md:pt-32"
     >
       {/* Rail haut — repère de section + lieu */}
       <div className="container-page flex items-baseline justify-between pt-4">

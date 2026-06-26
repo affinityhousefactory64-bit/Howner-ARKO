@@ -5,6 +5,7 @@ import Link from "next/link";
 import { NAV, BRAND } from "@/lib/site";
 import { Button, Arrow } from "@/components/ui/Button";
 import { Gauge } from "@/components/ui/Gauge";
+import { Countdown } from "@/components/ui/Countdown";
 import { cn } from "@/lib/cn";
 
 export function Nav() {
@@ -34,6 +35,22 @@ export function Nav() {
           : "border-b border-transparent",
       )}
     >
+      {/* Barre Série 01 — se replie quand la nav se condense */}
+      <div
+        className={cn(
+          "overflow-hidden bg-paper transition-[max-height,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
+          solid || open ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
+        )}
+      >
+        <div className="container-page flex h-10 items-center justify-between border-b border-line">
+          <Countdown deadline={BRAND.serie01Deadline} />
+          <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
+            {BRAND.reserved}/{BRAND.total} réservés · acompte{" "}
+            {BRAND.deposit.toLocaleString("fr-FR")} €
+          </span>
+        </div>
+      </div>
+
       <nav className="container-page flex h-16 items-center justify-between md:h-[4.5rem]">
         <Link href="#top" className="flex items-baseline gap-2">
           <span className="text-lg font-semibold tracking-tight">
