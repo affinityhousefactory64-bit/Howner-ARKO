@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BRAND, NAV } from "@/lib/site";
 
 export function Footer() {
@@ -8,7 +9,7 @@ export function Footer() {
         <div className="flex flex-col gap-10 py-20 md:py-28">
           <div className="flex items-baseline justify-between border-b border-canvas/15 pb-5">
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-canvas/55">
-              013 — {BRAND.location}
+              016 — {BRAND.location}
             </span>
             <a
               href="#reserver"
@@ -35,7 +36,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-canvas/60">
-              Une maison compacte d'architecte, conçue avec notre architecte
+              Une maison compacte d’architecte, conçue avec notre architecte
               intégrée et livrée prête à vivre. {BRAND.location} — fondée par
               Puigbo.
             </p>
@@ -63,10 +64,10 @@ export function Footer() {
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/60">
               Informations
             </p>
-            <a href="#" className="text-sm text-canvas/65 transition-colors hover:text-canvas">CGV</a>
-            <a href="#" className="text-sm text-canvas/65 transition-colors hover:text-canvas">Mentions légales</a>
-            <a href="#" className="text-sm text-canvas/65 transition-colors hover:text-canvas">Confidentialité</a>
-            <a href="#" className="text-sm text-canvas/65 transition-colors hover:text-canvas">Contact</a>
+            <Link href="/cgv" className="text-sm text-canvas/65 transition-colors hover:text-canvas">CGV</Link>
+            <Link href="/mentions-legales" className="text-sm text-canvas/65 transition-colors hover:text-canvas">Mentions légales</Link>
+            <Link href="/confidentialite" className="text-sm text-canvas/65 transition-colors hover:text-canvas">Confidentialité</Link>
+            <a href="mailto:contact@howner.fr" className="text-sm text-canvas/65 transition-colors hover:text-canvas">Contact</a>
           </nav>
         </div>
 
@@ -77,7 +78,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-canvas/15 py-7 text-xs text-canvas/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BRAND.maker}. Tous droits réservés.</p>
-          <p className="font-mono">Renders d'intention — visuels non contractuels.</p>
+          <p className="font-mono">Renders d’intention — visuels non contractuels.</p>
         </div>
       </div>
     </footer>

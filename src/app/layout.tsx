@@ -2,6 +2,34 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
+import { BRAND, MODELS } from "@/lib/site";
+
+// Données structurées Product/Offer (deux modèles)
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "HOWNER ARKO",
+  description:
+    "Maison compacte d'architecte, livrée prête à vivre. Deux modèles : Arko One 20 m² et Arko Max 40 m².",
+  brand: { "@type": "Brand", name: BRAND.maker },
+  category: "Maison d'architecte",
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "EUR",
+    lowPrice: Math.min(...MODELS.map((m) => m.price)),
+    highPrice: Math.max(...MODELS.map((m) => m.price)),
+    offerCount: MODELS.length,
+    availability: "https://schema.org/LimitedAvailability",
+    offers: MODELS.map((m) => ({
+      "@type": "Offer",
+      name: `${m.name} — ${m.area}`,
+      price: m.price,
+      priceCurrency: "EUR",
+      url: "https://howner.fr/#reserver",
+      availability: "https://schema.org/LimitedAvailability",
+    })),
+  },
+};
 
 // Display éditorial serif caractériel (avec retenue) — Fraunces variable (opsz)
 const display = Fraunces({
@@ -56,6 +84,10 @@ export default function RootLayout({
       className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
