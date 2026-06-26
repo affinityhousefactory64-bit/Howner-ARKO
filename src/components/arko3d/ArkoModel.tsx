@@ -12,7 +12,7 @@ import { makeSeamTexture, COLORS } from "./materials";
    Parties regroupées pour la VUE ÉCLATÉE (prop `explode`).
    ============================================================ */
 
-const L = 10;
+const L = 11; // longueur réelle ≈ 11,10 m (4 × 11)
 const D = 4;
 const H = 2.6;
 const LIFT = 0.42;

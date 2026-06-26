@@ -109,7 +109,7 @@ export default function Viewer() {
             ARKO — viewer brut · Phase 2
           </p>
           <p className="mt-1 text-sm text-neutral-800">
-            Modèle paramétrique · 10 × 4 m · vérification de fidélité
+            Modèle paramétrique · 11 × 4 m · vérification de fidélité
           </p>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { Views } from "@/components/site/Views";
 import { Visit } from "@/components/site/Visit";
 import { Models } from "@/components/site/Models";
 import { Process } from "@/components/site/Process";
+import { Eclate } from "@/components/site/Eclate";
 import { Specs } from "@/components/site/Specs";
 import { Price } from "@/components/site/Price";
 import { Included } from "@/components/site/Included";
@@ -31,6 +32,7 @@ export default function Home() {
         <Visit />
         <Models />
         <Process />
+        <Eclate />
         <Specs />
         <Price />
         <Included />

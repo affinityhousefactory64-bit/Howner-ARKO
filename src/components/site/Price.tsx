@@ -17,7 +17,7 @@ export function Price() {
     <section id="prix" className="bg-canvas py-24 md:py-36">
       <div className="container-page">
         <Reveal>
-          <SectionTag n="007" label="Le prix" meta={`${m.name} · clé en main`} />
+          <SectionTag n="008" label="Le prix" meta={`${m.name} · clé en main`} />
         </Reveal>
 
         <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-16">
