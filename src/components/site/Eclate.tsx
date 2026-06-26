@@ -3,12 +3,7 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import {
-  useScroll,
-  useTransform,
-  useMotionValueEvent,
-  useReducedMotion,
-} from "framer-motion";
+import { useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useVisible } from "@/components/arko3d/useVisible";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -62,18 +57,12 @@ export function Eclate() {
 function EclatePinned() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { ref: nearRef, visible: near } = useVisible<HTMLDivElement>("150%");
-  const [labels, setLabels] = useState(false);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
   // 0 → 1 (éclate) → 0 (réassemble)
   const explode = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 0]);
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const on = p > 0.12 && p < 0.92;
-    setLabels((prev) => (prev === on ? prev : on));
-  });
 
   return (
     <div ref={sectionRef} className="relative h-[320vh]">
@@ -86,13 +75,13 @@ function EclatePinned() {
           )}
         </div>
 
-        <Overlay labels={labels} />
+        <Overlay />
       </div>
     </div>
   );
 }
 
-function Overlay({ labels }: { labels: boolean }) {
+function Overlay() {
   return (
     <div className="pointer-events-none absolute inset-0">
       <div className="container-page absolute inset-x-0 top-[10vh] flex items-baseline justify-between">
@@ -108,20 +97,17 @@ function Overlay({ labels }: { labels: boolean }) {
         <h2 className="editorial max-w-2xl text-[2rem] leading-[1.04] text-canvas md:text-[3.2rem]">
           Pensée couche par couche.
         </h2>
-        <ul
-          className="mt-5 flex flex-wrap gap-x-6 gap-y-2 transition-opacity duration-500"
-          style={{ opacity: labels ? 1 : 0.25 }}
-        >
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
           {LAYERS.map((l) => (
             <li
               key={l.n}
-              className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-canvas/75"
+              className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-canvas/90"
             >
-              <span className="text-accent">{l.n}</span> {l.t}
+              <span className="text-ember">{l.n}</span> {l.t}
             </li>
           ))}
         </ul>
-        <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/50">
+        <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-canvas/70">
           Faites défiler — la maison se décompose, puis se reforme.
         </p>
       </div>
@@ -164,9 +150,9 @@ function EclateStatic() {
           {LAYERS.map((l) => (
             <li
               key={l.n}
-              className="flex items-baseline gap-3 border-t border-canvas/15 pt-3 font-mono text-[0.8rem] uppercase tracking-[0.12em] text-canvas/75"
+              className="flex items-baseline gap-3 border-t border-canvas/15 pt-3 font-mono text-[0.8rem] uppercase tracking-[0.12em] text-canvas/90"
             >
-              <span className="text-accent">{l.n}</span> {l.t}
+              <span className="text-ember">{l.n}</span> {l.t}
             </li>
           ))}
         </ul>

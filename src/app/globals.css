@@ -15,6 +15,7 @@
   --color-line: #d8d1c2; /* filet fin chaud, sur pierre */
   --color-accent: #9a3b2e; /* braise — étincelle unique (CTA, point « ouvert ») */
   --color-accent-ink: #7d2e23; /* braise foncée — hover */
+  --color-ember: #d8714f; /* braise éclaircie — accent sur fond encre (AA) */
   --color-blue: #1659f0;
 
   /* Typographies — display suisse + texte net + mono */

@@ -31,7 +31,7 @@ export function Footer() {
               <span className="text-lg font-medium tracking-tight text-canvas">
                 {BRAND.maker}
               </span>
-              <span className="font-mono text-[0.7rem] tracking-[0.2em] text-canvas/50">
+              <span className="font-mono text-[0.7rem] tracking-[0.2em] text-canvas/70">
                 / {BRAND.model}
               </span>
             </div>

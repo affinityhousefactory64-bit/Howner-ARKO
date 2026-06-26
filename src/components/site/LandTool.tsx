@@ -269,7 +269,7 @@ export function LandTool() {
                         <span
                           className={cn(
                             "flex h-4 w-4 items-center justify-center rounded-full border",
-                            i < step ? "border-accent bg-accent text-ink" : "border-canvas/25",
+                            i < step ? "border-accent bg-accent text-canvas" : "border-canvas/25",
                           )}
                         >
                           {i < step && (
@@ -338,7 +338,7 @@ function ResultPanel({ result }: { result: Result }) {
         </div>
       )}
       {result.km != null && (
-        <p className="mt-2 font-mono text-[0.68rem] text-accent">
+        <p className="mt-2 font-mono text-[0.68rem] text-ember">
           ✓ Distance reportée dans votre devis.
         </p>
       )}
@@ -378,7 +378,7 @@ function SearchBranch() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="mt-5 text-sm text-accent"
+          className="mt-5 text-sm text-ember"
         >
           C’est noté — on revient vers vous avec une sélection. (Recherche
           automatisée activée avec le connecteur.)

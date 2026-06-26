@@ -91,12 +91,11 @@ export function Hero() {
           </span>
         </motion.h1>
 
+        {/* Pas d'animation d'opacité ici : le cutout = LCP, il doit être peint
+            au SSR (jamais masqué par une anim JS). Seule la parallaxe scroll. */}
         <motion.figure
           style={{ y: cutoutY, scale: cutoutScale, skewY: skew }}
           className="relative z-10 -mt-[clamp(2.5rem,8vw,8.5rem)] flex w-full flex-col items-center"
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.3, ease: EASE_EXPO, delay: 0.35 }}
         >
           <Image
             src="/assets/arko/exterior/arko-cutout-trim.png"
@@ -114,12 +113,14 @@ export function Hero() {
       </div>
 
       {/* Rail bas — baseline + CTA + compte à rebours + jauge */}
+      {/* Rail peint au SSR (pas d'opacité JS) : la baseline est un candidat LCP.
+          Entrée en translation seule ; la parallaxe d'opacité reste au scroll. */}
       <motion.div
         className="container-page pb-8"
         style={{ opacity: fade }}
-        initial={reduce ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, ease: EASE_EXPO, delay: 0.6 }}
+        initial={reduce ? false : { y: 20 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 1.1, ease: EASE_EXPO, delay: 0.4 }}
       >
         <div className="rule grid grid-cols-1 gap-8 pt-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
