@@ -1,16 +1,36 @@
 "use client";
 
+import Image from "next/image";
 import { REASSURANCE } from "@/lib/site";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
+/* SCÈNE — EN CONFIANCE.
+   4 points 01–04 sur fond encre, avec le croquis d'atelier en sous-couche
+   (inversé → trait clair sur encre, façon calque de bureau d'études),
+   voilé pour garder le texte lisible (AA). */
 export function Reassurance() {
   return (
-    <section id="confiance" className="bg-ink py-24 text-canvas md:py-36">
-      <div className="container-page">
+    <section
+      id="confiance"
+      className="relative overflow-hidden bg-ink py-24 text-canvas md:py-36"
+    >
+      {/* Sous-couche croquis — calque d'atelier */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <Image
+          src="/assets/arko/sketch/arko-sketch-ink.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[center_58%] opacity-[0.12] [filter:invert(1)_grayscale(1)_contrast(1.1)]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/75 to-ink" />
+      </div>
+
+      <div className="container-page relative z-10">
         <Reveal>
           <div className="flex items-baseline justify-between border-t border-canvas/15 pt-5">
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-canvas/55">
-              012 — En confiance
+              <span className="text-canvas">012</span> — En confiance
             </span>
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-canvas/55">
               HOWNER · ARKO
@@ -31,7 +51,7 @@ export function Reassurance() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="editorial mt-3 text-xl text-canvas">{r.t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-canvas/60">
+                <p className="mt-3 text-sm leading-relaxed text-canvas/65">
                   {r.d}
                 </p>
               </div>
